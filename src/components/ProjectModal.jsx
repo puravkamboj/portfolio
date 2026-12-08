@@ -28,7 +28,7 @@ export default function ProjectModal({ project, onClose }) {
 
   const whatsappHref =
     project.whatsappUrl ||
-    `https://wa.me/918307064620?text=${encodeURIComponent(
+    `https://wa.me/918199940090?text=${encodeURIComponent(
       `Hi Purav, I'd like something similar to "${project.title}"`
     )}`
 

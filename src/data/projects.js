@@ -32,7 +32,7 @@ export const coreProjects = [
     mediaLabel: '60s ERP Walkthrough',
     mediaType: 'erp',
     whatsappUrl:
-      "https://wa.me/918307064620?text=Hi%20Purav,%20I%27d%20like%20to%20discuss%20something%20similar%20to%20the%20Multi-Tenant%20ERP",
+      "https://wa.me/918199940090?text=Hi%20Purav,%20I%27d%20like%20to%20discuss%20something%20similar%20to%20the%20Multi-Tenant%20ERP",
     link: '#contact',
     linkLabel: 'Private repo — request access',
   },
@@ -68,7 +68,7 @@ export const coreProjects = [
     mediaLabel: '60s CMS & CRM Demo',
     mediaType: 'cms',
     whatsappUrl:
-      "https://wa.me/918307064620?text=Hi%20Purav,%20I%27d%20like%20to%20discuss%20a%20Corporate%20Website%20%26%20Admin%20CMS",
+      "https://wa.me/918199940090?text=Hi%20Purav,%20I%27d%20like%20to%20discuss%20a%20Corporate%20Website%20%26%20Admin%20CMS",
     link: null,
     linkLabel: null,
   },
@@ -101,10 +101,10 @@ export const coreProjects = [
     mediaLabel: '60s Pilot Demo',
     mediaType: 'whatsapp',
     demoUrl:
-      "https://wa.me/918307064620?text=Hi%20Purav,%20I%27d%20like%20a%20demo%20of%20the%20WhatsApp%20B2B%20tool",
+      "https://wa.me/918199940090?text=Hi%20Purav,%20I%27d%20like%20a%20demo%20of%20the%20WhatsApp%20B2B%20tool",
     whatsappUrl:
-      "https://wa.me/918307064620?text=Hi%20Purav,%20I%27d%20like%20a%20demo%20of%20the%20WhatsApp%20B2B%20tool",
-    link: "https://wa.me/918307064620?text=Hi%20Purav,%20I%27d%20like%20a%20demo%20of%20the%20WhatsApp%20B2B%20tool",
+      "https://wa.me/918199940090?text=Hi%20Purav,%20I%27d%20like%20a%20demo%20of%20the%20WhatsApp%20B2B%20tool",
+    link: "https://wa.me/918199940090?text=Hi%20Purav,%20I%27d%20like%20a%20demo%20of%20the%20WhatsApp%20B2B%20tool",
     linkLabel: 'Book Free Live Demo →',
   },
 ]
@@ -133,7 +133,7 @@ export const aiProjects = [
     status: 'research',
     statusLabel: 'CCU Taiwan research',
     whatsappUrl:
-      "https://wa.me/918307064620?text=Hi%20Purav,%20I%27d%20like%20to%20discuss%20an%20Applied%20AI%20or%20computer%20vision%20system",
+      "https://wa.me/918199940090?text=Hi%20Purav,%20I%27d%20like%20to%20discuss%20an%20Applied%20AI%20or%20computer%20vision%20system",
     link: null,
     linkLabel: null,
   },
@@ -164,7 +164,7 @@ export const aiProjects = [
     status: 'live',
     statusLabel: 'Running locally',
     whatsappUrl:
-      "https://wa.me/918307064620?text=Hi%20Purav,%20I%27d%20like%20to%20discuss%20a%20local%20CCTV%20%2F%20AI%20automation%20system",
+      "https://wa.me/918199940090?text=Hi%20Purav,%20I%27d%20like%20to%20discuss%20a%20local%20CCTV%20%2F%20AI%20automation%20system",
     link: 'https://github.com/puravkamboj/smartcctv',
     linkLabel: 'View repo →',
   },

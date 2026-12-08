@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { ArrowDown, FileText, MessageCircle } from 'lucide-react'
 import { useSmoothAnchor } from '../hooks/useSmoothAnchor'
 
-const WHATSAPP_URL = 'https://wa.me/918307064620'
+const WHATSAPP_URL = 'https://wa.me/918199940090'
 
 export default function Hero() {
   const scrollToAnchor = useSmoothAnchor(-64)

@@ -2,7 +2,7 @@ import { FileText, Linkedin, Mail, MessageCircle, Phone } from 'lucide-react'
 import { useSpotlight } from '../hooks/useSpotlight'
 import SectionHeading from './SectionHeading'
 
-const WHATSAPP_URL = 'https://wa.me/918307064620'
+const WHATSAPP_URL = 'https://wa.me/918199940090'
 
 const secondaryLinks = [
   {
@@ -11,8 +11,8 @@ const secondaryLinks = [
     icon: Mail,
   },
   {
-    label: '+91 8307064620',
-    href: 'tel:+918307064620',
+    label: '+91 8199940090',
+    href: 'tel:+918199940090',
     icon: Phone,
   },
   {
