@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Lenis (see App.jsx) drives all scrolling, including anchor jumps via
+   useSmoothAnchor — native smooth-scroll would just fight it here. */
+
+body {
+  @apply overflow-x-hidden bg-surface text-neutral-200 font-sans antialiased;
+}
+
+::selection {
+  @apply bg-accent/30 text-white;
+}
+
+.section-shell {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+
+.card {
+  @apply rounded-2xl border border-surface-border bg-surface-card;
+}
+
+/* Gradient text */
+.text-gradient {
+  @apply bg-text-gradient bg-[length:200%_auto] bg-clip-text text-transparent animate-gradient-x;
+}
+
+/* Ambient warmth behind the page. Plain radial-gradients (no filter:blur) so
+   Chrome never tiles/seams it, and it's positioned in normal flow (not
+   fixed) so it scrolls with content and reaches every section. */
+.aurora {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  animation: aurora-breathe 12s ease-in-out infinite;
+}
+
+@keyframes aurora-breathe {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Faint grain to keep gradients from looking too clean/plastic */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Spotlight-on-hover card: JS sets --x / --y from pointer position */
+.spotlight-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    280px circle at var(--x, 50%) var(--y, 50%),
+    rgba(242, 181, 68, 0.14),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    280px circle at var(--x, 50%) var(--y, 50%),
+    rgba(247, 204, 115, 0.9),
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.spotlight-card:hover::after {
+  opacity: 1;
+}
+
+/* Zero-specificity wrapper: lets any child that sets its own `position`
+   utility (e.g. an intentionally-absolute decorative element) win, instead
+   of this default rule silently clobbering it via source-order tiebreak. */
+:where(.spotlight-card > *) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Sheen sweep for primary buttons */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.5) 50%,
+    transparent 100%
+  );
+  transform: translateX(-150%) skewX(-15deg);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.btn-shine:hover::after {
+  opacity: 1;
+  animation: btn-shimmer 0.9s ease-in-out;
+}
+
+@keyframes btn-shimmer {
+  0% {
+    transform: translateX(-150%) skewX(-15deg);
+  }
+  100% {
+    transform: translateX(150%) skewX(-15deg);
+  }
+}
