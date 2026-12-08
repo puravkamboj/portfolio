@@ -1,16 +1,39 @@
-# React + Vite
+# Purav Kamboj — Custom Software & Business Automation
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal portfolio and B2B services website for **Purav Kamboj**, live at **[puravkamboj.com](https://puravkamboj.com)**.
 
-Currently, two official plugins are available:
+Showcases custom ERPs, internal dashboards, Tally Prime XML & WhatsApp Cloud API business automation, white-label agency backend work, and applied computer vision R&D.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
 
-## React Compiler
+- **Framework:** React 18 + Vite 5
+- **Styling:** Tailwind CSS 3
+- **Motion & Scroll:** Framer Motion + Lenis
+- **Icons:** Lucide React
+- **Hosting & Headers:** Netlify (`netlify.toml`)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Local Development
 
-## Expanding the Oxlint configuration
+```bash
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Build for production:
+
+```bash
+npm run build
+```
+
+## Structure
+
+- `src/components/` — Page sections (`Hero`, `Services`, `Process`, `ProjectsGrid`, `ProjectCard`, `ProjectModal`, `About`, `Skills`, `Education`, `FAQ`, `Contact`)
+- `src/data/projects.js` — Core B2B systems and Applied AI & R&D project data
+- `public/` — Static assets, `robots.txt`, `sitemap.xml`, `og-preview.png`, and `resume.pdf`
+- `index.html` — Metadata, Open Graph / X tags, and `Person` + `Service` JSON-LD schema
+
+## Contact
+
+- **Website:** https://puravkamboj.com
+- **Email:** purav@puravkamboj.com
+- **LinkedIn:** https://linkedin.com/in/puravkamboj
