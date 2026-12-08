@@ -6,8 +6,8 @@ const WHATSAPP_URL = 'https://wa.me/918199940090'
 
 const secondaryLinks = [
   {
-    label: 'talk2purav@gmail.com',
-    href: 'mailto:talk2purav@gmail.com',
+    label: 'purav@puravkamboj.com',
+    href: 'mailto:purav@puravkamboj.com',
     icon: Mail,
   },
   {
