@@ -6,7 +6,7 @@ const education = [
   {
     title: 'Bachelor of Computer Applications (BCA)',
     place: 'Chitkara University, Rajpura, Punjab',
-    meta: 'CGPA 8.21/10 · Expected 2026',
+    meta: 'CGPA 7.91/10 · 2023 – 2026',
   },
   {
     title: 'Semester Exchange (CSIE)',
