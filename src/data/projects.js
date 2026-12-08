@@ -65,8 +65,10 @@ export const coreProjects = [
     ],
     status: 'pending',
     statusLabel: 'Live launch pending',
-    mediaLabel: '60s CMS & CRM Demo',
+    mediaLabel: '80s Walkthrough',
     mediaType: 'cms',
+    image: '/images/projects/corporate-cms/thumbnail.webp',
+    video: '/images/projects/corporate-cms/demo.mp4',
     whatsappUrl:
       "https://wa.me/918199940090?text=Hi%20Purav,%20I%27d%20like%20to%20discuss%20a%20Corporate%20Website%20%26%20Admin%20CMS",
     link: null,

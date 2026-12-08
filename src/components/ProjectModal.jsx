@@ -83,6 +83,27 @@ export default function ProjectModal({ project, onClose }) {
           </p>
         </div>
 
+        {(project.video || project.image) && (
+          <div className="mt-5 overflow-hidden rounded-xl border border-surface-border bg-black">
+            {project.video ? (
+              <video
+                src={project.video}
+                poster={project.image}
+                controls
+                playsInline
+                preload="metadata"
+                className="aspect-video w-full bg-black object-contain"
+              />
+            ) : (
+              <img
+                src={project.image}
+                alt={`${project.title} preview`}
+                className="aspect-video w-full object-cover"
+              />
+            )}
+          </div>
+        )}
+
         {project.highlights?.length > 0 && (
           <div className="mt-6 rounded-xl border border-surface-border bg-surface/80 p-4 sm:p-5">
             <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">

@@ -18,11 +18,30 @@ function MediaPreview({ project, onOpenModal }) {
   return (
     <div className="relative mb-5 aspect-video w-full overflow-hidden rounded-xl border border-surface-border bg-surface">
       {project.image ? (
-        <img
-          src={project.image}
-          alt={`${project.title} preview`}
-          className="h-full w-full object-cover"
-        />
+        <button
+          type="button"
+          onClick={() => onOpenModal(project)}
+          aria-label={project.video ? `Watch walkthrough for ${project.title}` : `Preview ${project.title}`}
+          className="group/media relative block h-full w-full text-left"
+        >
+          <img
+            src={project.image}
+            alt={`${project.title} preview`}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-300 group-hover/media:scale-[1.03]"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/25 transition-opacity duration-200 group-hover/media:from-black/65" />
+          {project.mediaLabel && (
+            <span className="pointer-events-none absolute right-2.5 top-2.5 rounded-full border border-surface-border bg-black/75 px-2.5 py-0.5 text-[10px] font-medium text-neutral-200 backdrop-blur">
+              {project.mediaLabel}
+            </span>
+          )}
+          {project.video && (
+            <span className="pointer-events-none absolute left-1/2 top-1/2 inline-flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-accent/60 bg-black/75 text-accent shadow-glow backdrop-blur transition-transform duration-200 group-hover/media:scale-110">
+              <Play size={17} className="translate-x-0.5 fill-accent/40" />
+            </span>
+          )}
+        </button>
       ) : (
         <button
           type="button"
@@ -73,10 +92,14 @@ function MediaPreview({ project, onOpenModal }) {
         <button
           type="button"
           onClick={() => onOpenModal(project)}
-          className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full border border-surface-border bg-black/80 px-2.5 py-1 text-[11px] font-medium text-neutral-300 backdrop-blur transition-colors hover:border-accent/50 hover:text-accent"
+          className={`absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium backdrop-blur transition-colors ${
+            project.video
+              ? 'border-accent/50 bg-black/85 text-accent hover:bg-accent hover:text-black'
+              : 'border-surface-border bg-black/80 text-neutral-300 hover:border-accent/50 hover:text-accent'
+          }`}
         >
-          Live Demo
-          <ArrowUpRight size={11} />
+          {project.video ? 'Watch Demo' : 'Live Demo'}
+          {project.video ? <Play size={10} className="fill-current" /> : <ArrowUpRight size={11} />}
         </button>
       )}
     </div>
