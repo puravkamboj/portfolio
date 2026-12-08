@@ -153,3 +153,27 @@ body {
     transform: translateX(150%) skewX(-15deg);
   }
 }
+
+/* Sleek dark-theme scrollbar for modal containers */
+.modal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(242, 181, 68, 0.35) transparent;
+}
+
+.modal-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 10px;
+}
+
+.modal-scroll::-webkit-scrollbar-thumb {
+  background: rgba(242, 181, 68, 0.28);
+  border-radius: 9999px;
+}
+
+.modal-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(242, 181, 68, 0.55);
+}
