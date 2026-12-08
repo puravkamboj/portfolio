@@ -107,13 +107,24 @@ export default function ProjectModal({ project, onClose }) {
                 </p>
               </div>
 
-              {(project.video || project.image) && (
+              {(project.youtubeId || project.video || project.image) && (
                 <div className="mt-5 overflow-hidden rounded-xl border border-surface-border bg-black">
-                  {project.video ? (
+                  {project.youtubeId ? (
+                    <iframe
+                      key={project.youtubeId}
+                      src={`https://www.youtube.com/embed/${project.youtubeId}?autoplay=1&rel=0&playsinline=1&modestbranding=1`}
+                      title={`${project.title} walkthrough video`}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      allowFullScreen
+                      className="aspect-video w-full border-0 bg-black"
+                    />
+                  ) : project.video ? (
                     <video
                       src={project.video}
                       poster={project.image}
                       controls
+                      autoPlay
                       playsInline
                       preload="metadata"
                       className="aspect-video w-full bg-black object-contain"

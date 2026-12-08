@@ -14,6 +14,7 @@ const TILT_SPRING = { stiffness: 260, damping: 22, mass: 0.5 }
 
 function MediaPreview({ project, onOpenModal }) {
   const demoHref = project.demoUrl
+  const hasVideo = Boolean(project.youtubeId || project.video)
 
   return (
     <div className="relative mb-5 aspect-video w-full overflow-hidden rounded-xl border border-surface-border bg-surface">
@@ -21,7 +22,7 @@ function MediaPreview({ project, onOpenModal }) {
         <button
           type="button"
           onClick={() => onOpenModal(project)}
-          aria-label={project.video ? `Watch walkthrough for ${project.title}` : `Preview ${project.title}`}
+          aria-label={hasVideo ? `Watch walkthrough for ${project.title}` : `Preview ${project.title}`}
           className="group/media relative block h-full w-full text-left"
         >
           <img
@@ -36,7 +37,7 @@ function MediaPreview({ project, onOpenModal }) {
               {project.mediaLabel}
             </span>
           )}
-          {project.video && (
+          {hasVideo && (
             <span className="pointer-events-none absolute left-1/2 top-1/2 inline-flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-accent/60 bg-black/75 text-accent shadow-glow backdrop-blur transition-transform duration-200 group-hover/media:scale-110">
               <Play size={17} className="translate-x-0.5 fill-accent/40" />
             </span>
@@ -93,13 +94,13 @@ function MediaPreview({ project, onOpenModal }) {
           type="button"
           onClick={() => onOpenModal(project)}
           className={`absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium backdrop-blur transition-colors ${
-            project.video
+            hasVideo
               ? 'border-accent/50 bg-black/85 text-accent hover:bg-accent hover:text-black'
               : 'border-surface-border bg-black/80 text-neutral-300 hover:border-accent/50 hover:text-accent'
           }`}
         >
-          {project.video ? 'Watch Demo' : 'Live Demo'}
-          {project.video ? <Play size={10} className="fill-current" /> : <ArrowUpRight size={11} />}
+          {hasVideo ? 'Watch Demo' : 'Live Demo'}
+          {hasVideo ? <Play size={10} className="fill-current" /> : <ArrowUpRight size={11} />}
         </button>
       )}
     </div>

@@ -68,7 +68,7 @@ export const coreProjects = [
     mediaLabel: '80s Walkthrough',
     mediaType: 'cms',
     image: '/images/projects/corporate-cms/thumbnail.webp',
-    video: '/images/projects/corporate-cms/demo.mp4',
+    youtubeId: 'JFgGPWakSq8',
     whatsappUrl:
       "https://wa.me/918199940090?text=Hi%20Purav,%20I%27d%20like%20to%20discuss%20a%20Corporate%20Website%20%26%20Admin%20CMS",
     link: null,
