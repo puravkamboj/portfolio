@@ -79,6 +79,9 @@ export default function Contact() {
       <p className="mt-10 text-center text-xs text-neutral-500">
         © {new Date().getFullYear()} Purav Kamboj
       </p>
+      <p className="mt-2 text-center text-[11px] text-neutral-500">
+        Based in Karnal, Haryana · Custom ERPs, Tally Automation &amp; CRMs for Delhi NCR, Chandigarh, India &amp; global agencies
+      </p>
     </section>
   )
 }

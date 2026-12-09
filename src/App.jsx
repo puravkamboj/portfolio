@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { ReactLenis } from 'lenis/react'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
@@ -11,8 +12,15 @@ import FAQ from './components/FAQ'
 import Contact from './components/Contact'
 import Aurora from './components/Aurora'
 import ScrollProgress from './components/ScrollProgress'
+import DetailPage from './components/DetailPage'
+import { resolveSeoRoute } from './data/seoRoutes'
+import { normalizePath } from './utils/router'
 
-export default function App() {
+function ScrollShell({ children }) {
+  if (typeof window === 'undefined') {
+    return <>{children}</>
+  }
+
   return (
     <ReactLenis
       root
@@ -22,6 +30,55 @@ export default function App() {
         smoothWheel: true,
       }}
     >
+      {children}
+    </ReactLenis>
+  )
+}
+
+export default function App({ initialPath }) {
+  const [pathname, setPathname] = useState(() => {
+    if (initialPath) return normalizePath(initialPath)
+    if (typeof window !== 'undefined') return normalizePath(window.location.pathname)
+    return '/'
+  })
+
+  useEffect(() => {
+    const syncPath = (hash = '') => {
+      const next = normalizePath(window.location.pathname)
+      setPathname(next)
+      if (hash) {
+        requestAnimationFrame(() => {
+          document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' })
+        })
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' })
+      }
+    }
+
+    const onPopState = () => syncPath(window.location.hash.replace('#', ''))
+    const onAppNav = (e) => syncPath(e.detail?.hash || '')
+
+    window.addEventListener('popstate', onPopState)
+    window.addEventListener('app:navigate', onAppNav)
+    return () => {
+      window.removeEventListener('popstate', onPopState)
+      window.removeEventListener('app:navigate', onAppNav)
+    }
+  }, [])
+
+  const route = resolveSeoRoute(pathname)
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return
+    document.title = route.meta.title
+    const descEl = document.querySelector('meta[name="description"]')
+    if (descEl) descEl.setAttribute('content', route.meta.description)
+    const canonEl = document.querySelector('link[rel="canonical"]')
+    if (canonEl) canonEl.setAttribute('href', route.meta.canonical)
+  }, [route])
+
+  return (
+    <ScrollShell>
       <div className="relative min-h-screen bg-surface">
         <Aurora />
         <div className="grain" />
@@ -29,18 +86,27 @@ export default function App() {
         <div className="relative z-10">
           <Nav />
           <main>
-            <Hero />
-            <Services />
-            <Process />
-            <ProjectsGrid />
-            <About />
-            <Skills />
-            <Education />
-            <FAQ />
-            <Contact />
+            {route.type === 'home' ? (
+              <>
+                <Hero />
+                <Services />
+                <Process />
+                <ProjectsGrid />
+                <About />
+                <Skills />
+                <Education />
+                <FAQ />
+                <Contact />
+              </>
+            ) : (
+              <>
+                <DetailPage route={route} />
+                <Contact />
+              </>
+            )}
           </main>
         </div>
       </div>
-    </ReactLenis>
+    </ScrollShell>
   )
 }

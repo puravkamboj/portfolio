@@ -1,0 +1,244 @@
+import { aiProjects, coreProjects } from './projects.js'
+import { homeFaqs } from './faqs.js'
+import { getServiceBySlug, serviceLandingData } from './services.js'
+import { normalizePath } from '../utils/router.js'
+
+const SITE_URL = 'https://puravkamboj.com'
+const DEFAULT_OG_IMAGE = `${SITE_URL}/og-preview.png`
+
+const allProjects = [...coreProjects, ...aiProjects]
+
+const basePerson = {
+  '@type': 'Person',
+  '@id': `${SITE_URL}/#person`,
+  name: 'Purav Kamboj',
+  jobTitle: 'Custom ERP, Tally Automation & Full-Stack Software Developer',
+  url: SITE_URL,
+  email: 'mailto:purav@puravkamboj.com',
+  telephone: '+91-8199940090',
+  sameAs: ['https://linkedin.com/in/puravkamboj', 'https://github.com/puravkamboj'],
+  homeLocation: {
+    '@type': 'Place',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Karnal',
+      addressRegion: 'Haryana',
+      addressCountry: 'IN',
+    },
+  },
+  knowsAbout: [
+    'Custom ERP Development',
+    'Tally Prime XML Automation',
+    'WhatsApp Cloud API',
+    'Django',
+    'PostgreSQL',
+    'Node.js',
+    'MySQL',
+    'FastAPI',
+    'YOLOv8 Computer Vision',
+  ],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: '+91-8199940090',
+    email: 'purav@puravkamboj.com',
+    contactType: 'customer service',
+    url: 'https://wa.me/918199940090',
+    availableLanguage: ['English', 'Hindi'],
+  },
+}
+
+const baseBusiness = {
+  '@type': 'ProfessionalService',
+  '@id': `${SITE_URL}/#business`,
+  name: 'Purav Kamboj — Custom Software & Business Automation',
+  url: SITE_URL,
+  image: DEFAULT_OG_IMAGE,
+  telephone: '+91-8199940090',
+  email: 'purav@puravkamboj.com',
+  priceRange: '₹20,000+',
+  provider: { '@id': `${SITE_URL}/#person` },
+  areaServed: [
+    { '@type': 'City', name: 'Karnal' },
+    { '@type': 'State', name: 'Haryana' },
+    { '@type': 'City', name: 'Chandigarh' },
+    { '@type': 'Place', name: 'Delhi NCR' },
+    { '@type': 'Country', name: 'India' },
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Custom Software & Automation Services',
+    itemListElement: serviceLandingData.map((s) => ({
+      '@type': 'Offer',
+      url: `${SITE_URL}${s.path}`,
+      itemOffered: {
+        '@type': 'Service',
+        name: s.cardTitle,
+        description: s.cardDescription,
+        provider: { '@id': `${SITE_URL}/#person` },
+      },
+    })),
+  },
+}
+
+const parkhWalkthroughVideo = {
+  '@type': 'VideoObject',
+  name: 'Full-Stack Corporate Website, Custom Admin CMS & Lead CRM Walkthrough',
+  description:
+    'Walkthrough of a Node.js, Express, and MySQL company website with JWT/bcrypt Admin CMS, dynamic catalogue, and Enquiry Lead CRM.',
+  thumbnailUrl: `${SITE_URL}/images/projects/corporate-cms/thumbnail.webp`,
+  uploadDate: '2026-12-08T16:00:00+05:30',
+  duration: 'PT1M20S',
+  embedUrl: 'https://www.youtube.com/embed/NT7o3K00G-o',
+  contentUrl: 'https://youtu.be/NT7o3K00G-o',
+}
+
+function buildFaqSchema(items) {
+  return {
+    '@type': 'FAQPage',
+    mainEntity: items.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  }
+}
+
+function buildBreadcrumbs(items) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: `${SITE_URL}${item.path}`,
+    })),
+  }
+}
+
+export function resolveSeoRoute(rawPath = '/') {
+  const path = normalizePath(rawPath)
+
+  // Service landing pages
+  const serviceSlug = path.replace(/^\/|\/$/g, '')
+  const service = getServiceBySlug(serviceSlug)
+  if (service) {
+    const canonical = `${SITE_URL}${service.path}`
+    return {
+      type: 'service',
+      path: service.path,
+      data: service,
+      meta: {
+        title: service.seoTitle,
+        description: service.seoDescription,
+        canonical,
+        ogImage: DEFAULT_OG_IMAGE,
+      },
+      schema: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          basePerson,
+          baseBusiness,
+          {
+            '@type': 'Service',
+            name: service.cardTitle,
+            description: service.seoDescription,
+            url: canonical,
+            provider: { '@id': `${SITE_URL}/#person` },
+            areaServed: ['Karnal', 'Haryana', 'Chandigarh', 'Delhi NCR', 'India'],
+          },
+          buildFaqSchema(service.faqs),
+          buildBreadcrumbs([
+            { name: 'Home', path: '/' },
+            { name: service.cardTitle, path: service.path },
+          ]),
+        ],
+      },
+    }
+  }
+
+  // Project case study pages: /projects/<slug>/
+  const projMatch = path.match(/^\/projects\/([^/]+)\/$/)
+  if (projMatch) {
+    const project = allProjects.find((p) => p.slug === projMatch[1])
+    if (project) {
+      const canonical = `${SITE_URL}/projects/${project.slug}/`
+      const ogImage = project.image ? `${SITE_URL}${project.image}` : DEFAULT_OG_IMAGE
+      const title = `${project.title} Case Study | Purav Kamboj`
+      const description = `${project.outcome} ${project.outcomeHighlight || ''} Built with ${(
+        project.fullTech || project.tech
+      )
+        .slice(0, 6)
+        .join(', ')}.`.trim()
+
+      const graph = [
+        basePerson,
+        {
+          '@type': 'SoftwareApplication',
+          name: project.title,
+          applicationCategory: 'BusinessApplication',
+          operatingSystem: 'Web',
+          description,
+          url: canonical,
+          creator: { '@id': `${SITE_URL}/#person` },
+          keywords: (project.fullTech || project.tech).join(', '),
+        },
+        buildBreadcrumbs([
+          { name: 'Home', path: '/' },
+          { name: 'Projects', path: '/#projects' },
+          { name: project.title, path: `/projects/${project.slug}/` },
+        ]),
+      ]
+      if (project.youtubeId === 'NT7o3K00G-o') {
+        graph.push(parkhWalkthroughVideo)
+      }
+
+      return {
+        type: 'project',
+        path: `/projects/${project.slug}/`,
+        data: project,
+        meta: {
+          title,
+          description,
+          canonical,
+          ogImage,
+        },
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': graph,
+        },
+      }
+    }
+  }
+
+  // Default Home page
+  return {
+    type: 'home',
+    path: '/',
+    data: null,
+    meta: {
+      title: 'Purav Kamboj — Custom ERP, Tally XML & WhatsApp Automation Developer (India)',
+      description:
+        'Purav Kamboj builds custom multi-tenant ERPs, Tally Prime XML exports, WhatsApp Cloud API workflows, and internal CRMs with Django, Node.js, PostgreSQL, and MySQL across Haryana, Delhi NCR, and India.',
+      canonical: `${SITE_URL}/`,
+      ogImage: DEFAULT_OG_IMAGE,
+    },
+    schema: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        basePerson,
+        baseBusiness,
+        buildFaqSchema(homeFaqs),
+        parkhWalkthroughVideo,
+      ],
+    },
+  }
+}
+
+export const ALL_PRERENDER_ROUTES = [
+  '/',
+  ...serviceLandingData.map((s) => s.path),
+  ...allProjects.map((p) => `/projects/${p.slug}/`),
+]

@@ -1,14 +1,15 @@
 import { useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { useSmoothAnchor } from '../hooks/useSmoothAnchor'
+import { navigateTo, normalizePath } from '../utils/router'
 
 const links = [
-  { href: '#services', label: 'Services' },
-  { href: '#process', label: 'Process' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#about', label: 'About' },
-  { href: '#faq', label: 'FAQ' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/#services', label: 'Services' },
+  { href: '/#process', label: 'Process' },
+  { href: '/#projects', label: 'Projects' },
+  { href: '/#about', label: 'About' },
+  { href: '/#faq', label: 'FAQ' },
+  { href: '/#contact', label: 'Contact' },
 ]
 
 export default function Nav() {
@@ -19,8 +20,13 @@ export default function Nav() {
     <header className="sticky top-0 z-50 border-b border-surface-border/60 bg-surface/80 backdrop-blur">
       <nav className="section-shell flex h-16 items-center justify-between">
         <a
-          href="#top"
-          onClick={(e) => scrollToAnchor(e, '#top')}
+          href="/"
+          onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+            e.preventDefault()
+            if (normalizePath(window.location.pathname) !== '/') navigateTo('/')
+            else scrollToAnchor(e, '#top')
+          }}
           className="text-gradient font-display text-lg font-semibold tracking-tight"
         >
           Purav Kamboj

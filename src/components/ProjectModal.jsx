@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useLenis } from 'lenis/react'
 import { ExternalLink, MessageCircle, X } from 'lucide-react'
+import { navigateTo } from '../utils/router'
 
 const statusStyles = {
   live: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
@@ -39,6 +40,8 @@ export default function ProjectModal({ project, onClose }) {
         `Hi Purav, I'd like something similar to "${project.title}"`
       )}`
     : ''
+
+  if (typeof document === 'undefined') return null
 
   return createPortal(
     <AnimatePresence>
@@ -195,17 +198,31 @@ export default function ProjectModal({ project, onClose }) {
                   Want something similar? Chat on WhatsApp
                 </a>
 
-                {project.link && !project.link.startsWith('#') && (
+                <div className="flex flex-wrap items-center gap-4">
+                  {project.link && !project.link.startsWith('#') && (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-medium text-neutral-300 transition-colors hover:text-accent"
+                    >
+                      {project.linkLabel || 'View Link'}
+                      <ExternalLink size={14} />
+                    </a>
+                  )}
                   <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-medium text-neutral-300 transition-colors hover:text-accent"
+                    href={`/projects/${project.slug}/`}
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+                      e.preventDefault()
+                      onClose()
+                      navigateTo(`/projects/${project.slug}/`)
+                    }}
+                    className="inline-flex min-h-[40px] items-center text-xs font-medium text-neutral-400 transition-colors hover:text-accent"
                   >
-                    {project.linkLabel || 'View Link'}
-                    <ExternalLink size={14} />
+                    Full case study →
                   </a>
-                )}
+                </div>
               </div>
             </div>
           </motion.div>

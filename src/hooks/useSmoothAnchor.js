@@ -1,11 +1,20 @@
 import { useLenis } from 'lenis/react'
+import { navigateTo, normalizePath } from '../utils/router'
 
 export function useSmoothAnchor(offset = -64) {
   const lenis = useLenis()
 
   return (e, href) => {
-    if (!href.startsWith('#')) return
-    const target = document.querySelector(href)
+    const hash = href.includes('#') ? `#${href.split('#')[1]}` : ''
+    if (!hash) return
+
+    if (typeof window !== 'undefined' && normalizePath(window.location.pathname) !== '/') {
+      e.preventDefault()
+      navigateTo(`/${hash}`)
+      return
+    }
+
+    const target = document.querySelector(hash)
     if (!target) return
     e.preventDefault()
 

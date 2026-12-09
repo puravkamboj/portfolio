@@ -1,30 +1,10 @@
-import { Boxes, Building2, Code2 } from 'lucide-react'
+import { ArrowUpRight, Boxes, Building2, Code2 } from 'lucide-react'
+import { serviceLandingData } from '../data/services'
 import { useSpotlight } from '../hooks/useSpotlight'
+import { navigateTo } from '../utils/router'
 import SectionHeading from './SectionHeading'
 
-const services = [
-  {
-    icon: Boxes,
-    title: 'Custom ERPs & Business Automation',
-    description:
-      'End-to-end inventory, procurement, and billing systems tailored for SMBs. Includes GST PDF/Excel invoicing, Tally Prime XML export, and automated WhatsApp Cloud API dispatch.',
-    anchor: 'Starting at ₹25,000 | Delivered in 2–4 weeks',
-  },
-  {
-    icon: Building2,
-    title: 'Internal Tools & Custom CRMs',
-    description:
-      'Replace messy spreadsheets with fast, role-based web portals. Built with Django or Node.js for lead tracking, staff dashboards, and secure multi-user workflows.',
-    anchor: 'Starting at ₹20,000 / $500 | Delivered in 2–3 weeks',
-  },
-  {
-    icon: Code2,
-    title: 'Backend Partner for Agencies',
-    description:
-      'Reliable white-label backend and API development for Webflow, Shopify, and marketing agencies that need custom client portals or automated reporting dashboards.',
-    anchor: 'Fixed-scope or monthly retainer | Fast turnaround',
-  },
-]
+const iconMap = { Boxes, Building2, Code2 }
 
 export default function Services() {
   const spotlight = useSpotlight()
@@ -34,27 +14,42 @@ export default function Services() {
       <SectionHeading eyebrow="WHAT I BUILD" title="Services" />
 
       <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
-        {services.map((service) => (
-          <article
-            key={service.title}
-            {...spotlight}
-            className="card spotlight-card flex flex-col p-6 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-1 hover:border-accent/40 hover:shadow-glow-lg"
-          >
-            <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-accent/25 bg-accent/10 text-accent">
-              <service.icon size={20} />
-            </div>
+        {serviceLandingData.map((service) => {
+          const Icon = iconMap[service.iconName] || Code2
+          return (
+            <article
+              key={service.slug}
+              {...spotlight}
+              className="card spotlight-card flex flex-col p-6 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-1 hover:border-accent/40 hover:shadow-glow-lg"
+            >
+              <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-accent/25 bg-accent/10 text-accent">
+                <Icon size={20} />
+              </div>
 
-            <h3 className="font-display text-lg font-semibold text-white">{service.title}</h3>
+              <h3 className="font-display text-lg font-semibold text-white">{service.cardTitle}</h3>
 
-            <p className="mt-3 flex-1 text-sm leading-relaxed text-neutral-300">
-              {service.description}
-            </p>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-neutral-300">
+                {service.cardDescription}
+              </p>
 
-            <div className="mt-5 border-t border-surface-border pt-4">
-              <p className="text-xs font-medium tracking-wide text-accent">{service.anchor}</p>
-            </div>
-          </article>
-        ))}
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-surface-border pt-4">
+                <p className="text-xs font-medium tracking-wide text-accent">{service.cardAnchor}</p>
+                <a
+                  href={service.path}
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+                    e.preventDefault()
+                    navigateTo(service.path)
+                  }}
+                  className="inline-flex items-center gap-1 text-xs font-medium text-neutral-300 transition-colors hover:text-accent"
+                >
+                  Details
+                  <ArrowUpRight size={13} />
+                </a>
+              </div>
+            </article>
+          )
+        })}
       </div>
     </section>
   )

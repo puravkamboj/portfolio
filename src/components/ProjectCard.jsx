@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { ArrowUpRight, ExternalLink, Lock, Play } from 'lucide-react'
 import { useSmoothAnchor } from '../hooks/useSmoothAnchor'
+import { navigateTo } from '../utils/router'
 
 const statusStyles = {
   live: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
@@ -181,14 +182,28 @@ export default function ProjectCard({ project, showMedia = false, onOpenModal })
       <div className="mt-5 flex-1" />
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-surface-border pt-4">
-        <button
-          type="button"
-          onClick={() => onOpenModal(project)}
-          className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-accent-light"
-        >
-          View details
-          <ArrowUpRight size={15} />
-        </button>
+        <div className="flex items-center gap-4">
+          <button
+            type="button"
+            onClick={() => onOpenModal(project)}
+            className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-accent-light"
+          >
+            View details
+            <ArrowUpRight size={15} />
+          </button>
+
+          <a
+            href={`/projects/${project.slug}/`}
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+              e.preventDefault()
+              navigateTo(`/projects/${project.slug}/`)
+            }}
+            className="inline-flex min-h-[36px] items-center text-xs font-medium text-neutral-400 transition-colors hover:text-accent"
+          >
+            Case study
+          </a>
+        </div>
 
         {project.link ? (
           <a
