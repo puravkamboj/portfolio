@@ -13,7 +13,7 @@ const links = [
 
 export default function Nav() {
   const [open, setOpen] = useState(false)
-  const scrollToAnchor = useSmoothAnchor(-64)
+  const scrollToAnchor = useSmoothAnchor(-24)
 
   useEffect(() => {
     if (!open) return

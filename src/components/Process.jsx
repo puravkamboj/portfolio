@@ -1,3 +1,6 @@
+import { ArrowUpRight } from 'lucide-react'
+import { serviceLandingData } from '../data/services'
+import { navigateTo } from '../utils/router'
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
 
@@ -46,6 +49,27 @@ export default function Process() {
               </li>
             ))}
           </ol>
+
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-neutral-400">
+            <span className="text-[11px] uppercase tracking-[0.16em] text-neutral-500">
+              Dedicated scopes:
+            </span>
+            {serviceLandingData.map((s) => (
+              <a
+                key={s.slug}
+                href={s.path}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+                  e.preventDefault()
+                  navigateTo(s.path)
+                }}
+                className="inline-flex min-h-[44px] items-center gap-1 text-neutral-300 transition-colors hover:text-accent"
+              >
+                <span>{s.cardTitle}</span>
+                <ArrowUpRight size={12} />
+              </a>
+            ))}
+          </div>
         </div>
       </Reveal>
     </section>

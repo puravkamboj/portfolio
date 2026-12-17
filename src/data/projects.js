@@ -39,7 +39,7 @@ export const coreProjects = [
     whatsappUrl:
       "https://wa.me/918199940090?text=Hi%20Purav,%20I%27d%20like%20to%20discuss%20something%20similar%20to%20the%20Multi-Tenant%20ERP",
     link: '#contact',
-    linkLabel: 'Private repo — request access',
+    linkLabel: 'Request repo access →',
   },
   {
     slug: 'corporate-cms',

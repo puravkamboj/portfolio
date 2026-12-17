@@ -8,7 +8,7 @@ const focusItems = [
 ]
 
 export default function Hero() {
-  const scrollToAnchor = useSmoothAnchor(-64)
+  const scrollToAnchor = useSmoothAnchor(-24)
 
   return (
     <section
@@ -102,7 +102,7 @@ export default function Hero() {
         <a
           href="#projects"
           onClick={(e) => scrollToAnchor(e, '#projects')}
-          className="group inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.22em] text-neutral-500 transition-colors hover:text-accent"
+          className="group -my-2 inline-flex min-h-[44px] items-center gap-1.5 py-2 text-[11px] uppercase tracking-[0.22em] text-neutral-500 transition-colors hover:text-accent"
         >
           <span>Selected Work</span>
           <ArrowDown size={13} className="transition-transform duration-300 group-hover:translate-y-0.5" />

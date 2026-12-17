@@ -24,18 +24,22 @@ export default function FAQ() {
                 {...spotlight}
                 className="card spotlight-card p-4 transition-[border-color,box-shadow] duration-300 sm:p-5 md:hover:border-accent/35 md:hover:shadow-glow"
               >
+                <h3 className="hidden font-display text-base font-semibold text-white md:block md:text-lg">
+                  {faq.question}
+                </h3>
+
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="flex min-h-[36px] w-full items-center justify-between gap-3 text-left md:pointer-events-none md:min-h-0"
+                  className="flex min-h-[44px] w-full items-center justify-between gap-3 text-left md:hidden"
                 >
-                  <h3 className="font-display text-base font-semibold text-white sm:text-lg">
+                  <h3 className="font-display text-base font-semibold text-white">
                     {faq.question}
                   </h3>
                   <ChevronDown
                     size={17}
-                    className={`shrink-0 text-neutral-400 transition-transform duration-200 md:hidden ${
+                    className={`shrink-0 text-neutral-400 transition-transform duration-200 ${
                       isOpen ? 'rotate-180 text-accent' : ''
                     }`}
                   />

@@ -14,8 +14,10 @@ const statusStyles = {
 export default function ProjectModal({ project, onClose }) {
   const [renderedProject, setRenderedProject] = useState(project)
   const [entered, setEntered] = useState(false)
+  const [videoReady, setVideoReady] = useState(false)
 
   useEffect(() => {
+    setVideoReady(false)
     if (project) {
       setRenderedProject(project)
       const raf = requestAnimationFrame(() => setEntered(true))
@@ -54,7 +56,7 @@ export default function ProjectModal({ project, onClose }) {
       const target = document.getElementById('contact')
       if (target) {
         const lenis = getLenisInstance()
-        if (lenis) lenis.scrollTo(target, { offset: -64, duration: 0.8 })
+        if (lenis) lenis.scrollTo(target, { offset: -24, duration: 0.8 })
         else target.scrollIntoView({ behavior: 'smooth' })
       } else {
         navigateTo('/#contact')
@@ -106,7 +108,7 @@ export default function ProjectModal({ project, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Close project details"
-            className="-mr-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-surface-border bg-surface text-neutral-300 transition-colors hover:border-accent/50 hover:text-white"
+            className="-mr-1 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-surface-border bg-surface text-neutral-300 transition-colors hover:border-accent/50 hover:text-white"
           >
             <X size={16} />
           </button>
@@ -122,15 +124,35 @@ export default function ProjectModal({ project, onClose }) {
             <div className="flex flex-col justify-center gap-3 px-4 pt-4 sm:px-5 md:border-r md:border-surface-border/70 md:bg-black/35 md:p-5">
               <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-xl border border-surface-border bg-black">
                 {renderedProject.youtubeId ? (
-                  <iframe
-                    key={renderedProject.youtubeId}
-                    src={`https://www.youtube.com/embed/${renderedProject.youtubeId}?autoplay=1&rel=0&playsinline=1&modestbranding=1`}
-                    title={`${renderedProject.title} walkthrough video`}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allowFullScreen
-                    className="absolute inset-0 h-full w-full border-0 bg-black"
-                  />
+                  <>
+                    {renderedProject.image && (
+                      <img
+                        src={renderedProject.image}
+                        alt=""
+                        aria-hidden="true"
+                        className="absolute inset-0 h-full w-full object-cover opacity-80"
+                      />
+                    )}
+                    {!videoReady && (
+                      <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/45">
+                        <span className="rounded-full border border-surface-border bg-black/80 px-3 py-1 text-[11px] font-medium text-neutral-200">
+                          Loading walkthrough…
+                        </span>
+                      </div>
+                    )}
+                    <iframe
+                      key={renderedProject.youtubeId}
+                      src={`https://www.youtube.com/embed/${renderedProject.youtubeId}?autoplay=1&rel=0&playsinline=1&modestbranding=1`}
+                      title={`${renderedProject.title} walkthrough video`}
+                      onLoad={() => setVideoReady(true)}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      allowFullScreen
+                      className={`absolute inset-0 h-full w-full border-0 bg-transparent transition-opacity duration-300 ${
+                        videoReady ? 'opacity-100' : 'opacity-0'
+                      }`}
+                    />
+                  </>
                 ) : renderedProject.video ? (
                   <video
                     src={renderedProject.video}
@@ -217,11 +239,11 @@ export default function ProjectModal({ project, onClose }) {
               )}
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5 border-t border-surface-border/80 pt-3.5">
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5 border-t border-surface-border/80 pt-3">
               <a
                 href="/#contact"
                 onClick={goToContact}
-                className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full border border-accent/45 bg-accent/10 px-4 py-1.5 text-xs font-medium text-accent transition-colors hover:bg-accent hover:text-black"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-accent/45 bg-accent/10 px-4 py-2 text-xs font-medium text-accent transition-colors hover:bg-accent hover:text-black"
               >
                 <span>Discuss similar</span>
                 <ArrowRight size={13} className="shrink-0" />
@@ -233,7 +255,7 @@ export default function ProjectModal({ project, onClose }) {
                     href={renderedProject.link}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex min-h-[36px] items-center gap-1 text-xs font-medium text-neutral-300 transition-colors hover:text-accent"
+                    className="inline-flex min-h-[44px] items-center gap-1 text-xs font-medium text-neutral-300 transition-colors hover:text-accent"
                   >
                     {renderedProject.linkLabel || 'View Link'}
                     <ExternalLink size={12} />
@@ -247,7 +269,7 @@ export default function ProjectModal({ project, onClose }) {
                     onClose()
                     navigateTo(`/projects/${renderedProject.slug}/`)
                   }}
-                  className="inline-flex min-h-[36px] items-center text-xs font-medium text-neutral-400 transition-colors hover:text-accent"
+                  className="inline-flex min-h-[44px] items-center text-xs font-medium text-neutral-400 transition-colors hover:text-accent"
                 >
                   Case study →
                 </a>

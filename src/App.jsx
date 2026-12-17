@@ -10,7 +10,7 @@ import Contact from './components/Contact'
 import Aurora from './components/Aurora'
 import DetailPage from './components/DetailPage'
 import { resolveSeoRoute } from './data/seoRoutes'
-import { normalizePath } from './utils/router'
+import { navigateTo, normalizePath } from './utils/router'
 
 const DesktopScrollEffects = lazy(() => import('./components/DesktopScrollEffects'))
 
@@ -85,6 +85,33 @@ export default function App({ initialPath }) {
               <About />
               <Education />
               <FAQ />
+              <Contact />
+            </>
+          ) : route.type === 'not-found' ? (
+            <>
+              <section className="section-shell flex min-h-[55vh] flex-col items-start justify-center py-16">
+                <p className="text-xs font-medium uppercase tracking-[0.22em] text-accent">
+                  404 · Not Found
+                </p>
+                <h1 className="mt-3 font-display text-3xl font-semibold text-white sm:text-4xl">
+                  That page doesn&apos;t exist.
+                </h1>
+                <p className="mt-3 max-w-md text-sm leading-relaxed text-neutral-400 sm:text-base">
+                  The link may have moved or been mistyped. You can head back to the homepage or
+                  reach out directly below.
+                </p>
+                <a
+                  href="/"
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+                    e.preventDefault()
+                    navigateTo('/')
+                  }}
+                  className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-full bg-accent-gradient px-6 py-2.5 text-sm font-semibold text-black transition-transform hover:-translate-y-0.5 hover:shadow-glow-lg"
+                >
+                  Back to Home
+                </a>
+              </section>
               <Contact />
             </>
           ) : (

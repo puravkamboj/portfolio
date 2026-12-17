@@ -227,16 +227,19 @@ export function resolveSeoRoute(rawPath = '/') {
     }
   }
 
-  // Default Home page
+  // Recognized Home route vs fallback 404 for unknown paths
+  const isHome = path === '/'
   return {
-    type: 'home',
-    path: '/',
+    type: isHome ? 'home' : 'not-found',
+    path: isHome ? '/' : path,
     data: null,
     meta: {
-      title: 'Purav Kamboj — Custom ERP, Tally XML & WhatsApp Automation Developer (India)',
+      title: isHome
+        ? 'Purav Kamboj — Custom ERP, Tally XML & WhatsApp Automation Developer (India)'
+        : 'Page Not Found | Purav Kamboj',
       description:
         'Purav Kamboj builds custom multi-tenant ERPs, Tally Prime XML exports, WhatsApp Cloud API workflows, and internal CRMs with Django, Node.js, PostgreSQL, and MySQL across Haryana, Delhi NCR, and India.',
-      canonical: `${SITE_URL}/`,
+      canonical: isHome ? `${SITE_URL}/` : `${SITE_URL}${path}`,
       ogImage: DEFAULT_OG_IMAGE,
     },
     schema: {

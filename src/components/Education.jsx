@@ -58,24 +58,29 @@ export default function Education() {
             {...spotlight}
             className="card spotlight-card p-5 transition-[border-color,box-shadow] duration-300 md:hover:border-accent/35 md:hover:shadow-glow"
           >
+            <div className="mb-4 hidden items-center gap-2 text-accent md:flex">
+              <Award size={18} />
+              <h3 className="text-sm font-medium uppercase tracking-wide">Certifications</h3>
+            </div>
+
             <button
               type="button"
               onClick={() => setCertsOpen((v) => !v)}
               aria-expanded={certsOpen}
-              className="flex min-h-[36px] w-full items-center justify-between gap-2 text-left text-accent md:pointer-events-none md:mb-4 md:min-h-0"
+              className="flex min-h-[44px] w-full items-center justify-between gap-2 text-left text-accent md:hidden"
             >
               <span className="flex items-center gap-2">
                 <Award size={18} />
                 <h3 className="text-sm font-medium uppercase tracking-wide">
                   Certifications
-                  <span className="ml-1.5 text-xs text-neutral-400 md:hidden">
+                  <span className="ml-1.5 text-xs text-neutral-400">
                     ({certifications.length})
                   </span>
                 </h3>
               </span>
               <ChevronDown
                 size={16}
-                className={`shrink-0 text-neutral-400 transition-transform duration-200 md:hidden ${
+                className={`shrink-0 text-neutral-400 transition-transform duration-200 ${
                   certsOpen ? 'rotate-180' : ''
                 }`}
               />

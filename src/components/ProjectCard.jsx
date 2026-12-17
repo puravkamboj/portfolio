@@ -1,4 +1,4 @@
-import { ArrowUpRight, ExternalLink, Lock, Play } from 'lucide-react'
+import { ArrowUpRight, ExternalLink, Lock, MessageSquare, Play } from 'lucide-react'
 import { useSpotlight } from '../hooks/useSpotlight'
 import { useSmoothAnchor } from '../hooks/useSmoothAnchor'
 
@@ -14,12 +14,12 @@ function MobileMediaBar({ project, onOpenModal }) {
   const hasVideo = Boolean(project.youtubeId || project.video)
 
   return (
-    <div className="mb-3.5 flex items-center justify-between gap-2.5 rounded-xl border border-surface-border/80 bg-surface/85 p-2 md:hidden">
+    <div className="mb-3.5 flex items-center justify-between gap-2.5 rounded-xl border border-surface-border/80 bg-surface/85 p-1.5 md:hidden">
       <button
         type="button"
         onClick={() => onOpenModal(project)}
         aria-label={hasVideo ? `Watch walkthrough for ${project.title}` : `Preview ${project.title}`}
-        className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
+        className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2.5 px-1 text-left"
       >
         {project.image ? (
           <span className="relative h-10 w-16 shrink-0 overflow-hidden rounded-lg border border-surface-border bg-black">
@@ -40,11 +40,15 @@ function MobileMediaBar({ project, onOpenModal }) {
           </span>
         ) : (
           <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-accent/30 bg-accent/10 text-accent">
-            <Play size={13} className="translate-x-0.5 fill-accent/30" />
+            {hasVideo ? (
+              <Play size={13} className="translate-x-0.5 fill-accent/30" />
+            ) : (
+              <MessageSquare size={14} />
+            )}
           </span>
         )}
         <span className="truncate text-xs font-medium text-neutral-300">
-          {project.mediaLabel || 'Walkthrough'}
+          {project.mediaLabel || 'Details'}
         </span>
       </button>
 
@@ -53,7 +57,7 @@ function MobileMediaBar({ project, onOpenModal }) {
           href={demoHref}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex min-h-[38px] shrink-0 items-center gap-1 rounded-lg border border-accent/40 bg-accent/10 px-3 py-1.5 text-xs font-medium text-accent transition-colors active:scale-95 hover:bg-accent hover:text-black"
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-lg border border-accent/40 bg-accent/10 px-3.5 py-2 text-xs font-medium text-accent transition-colors active:scale-95 hover:bg-accent hover:text-black"
         >
           Live Demo
           <ExternalLink size={12} />
@@ -62,7 +66,7 @@ function MobileMediaBar({ project, onOpenModal }) {
         <button
           type="button"
           onClick={() => onOpenModal(project)}
-          className={`inline-flex min-h-[38px] shrink-0 items-center gap-1 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors active:scale-95 ${
+          className={`inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors active:scale-95 ${
             hasVideo
               ? 'border-accent/40 bg-accent/10 text-accent hover:bg-accent hover:text-black'
               : 'border-surface-border bg-surface-card text-neutral-200 hover:border-accent/50 hover:text-accent'
@@ -114,33 +118,31 @@ function MediaPreview({ project, onOpenModal }) {
         <button
           type="button"
           onClick={() => onOpenModal(project)}
-          aria-label={`Preview ${project.title}`}
+          aria-label={`Preview details for ${project.title}`}
           className="group/media relative flex h-full w-full flex-col justify-between bg-gradient-to-br from-surface-card via-surface to-black/80 p-3.5 text-left transition-colors duration-300 md:hover:to-accent/10"
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-neutral-700" />
-              <span className="h-2 w-2 rounded-full bg-neutral-700" />
-              <span className="h-2 w-2 rounded-full bg-accent/70" />
+              <span className="h-2 w-2 rounded-full bg-emerald-400/70" />
+              <span className="text-[10px] font-medium text-neutral-400">WhatsApp Flow</span>
             </div>
             <span className="rounded-full border border-surface-border bg-surface/90 px-2 py-0.5 text-[10px] font-medium text-neutral-400">
-              {project.mediaLabel || 'Walkthrough'}
+              {project.mediaLabel || 'Pilot'}
             </span>
           </div>
 
-          <div className="my-auto flex flex-col items-center justify-center gap-2">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-accent/40 bg-accent/15 text-accent transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] md:group-hover/media:scale-110">
-              <Play size={16} className="translate-x-0.5 fill-accent/30" />
-            </span>
-            <span className="text-[11px] font-medium text-neutral-400 transition-colors md:group-hover/media:text-neutral-200">
-              Live Pilot Preview
-            </span>
+          <div className="my-auto flex w-full flex-col gap-2 px-1">
+            <div className="self-start rounded-lg rounded-tl-none border border-surface-border bg-surface-card px-2.5 py-1 text-[10px] text-neutral-300">
+              &ldquo;Order 20 bags · Dealer #14&rdquo;
+            </div>
+            <div className="self-end rounded-lg rounded-tr-none border border-accent/30 bg-accent/10 px-2.5 py-1 text-[10px] text-accent transition-transform duration-300 md:group-hover/media:translate-x-0.5">
+              Stock reserved · Dispatch queued ✓
+            </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-1.5 opacity-40">
-            <div className="h-1.5 rounded-full bg-surface-border" />
-            <div className="h-1.5 rounded-full bg-accent/40" />
-            <div className="h-1.5 rounded-full bg-surface-border" />
+          <div className="flex items-center justify-between text-[10px] text-neutral-500">
+            <span>Architecture &amp; pilot details</span>
+            <MessageSquare size={12} className="text-accent/70" />
           </div>
         </button>
       )}
@@ -175,7 +177,7 @@ function MediaPreview({ project, onOpenModal }) {
 
 export default function ProjectCard({ project, showMedia = false, onOpenModal, className = '' }) {
   const spotlight = useSpotlight()
-  const scrollToAnchor = useSmoothAnchor(-64)
+  const scrollToAnchor = useSmoothAnchor(-24)
   const isAnchorLink = project.link?.startsWith('#')
 
   return (
@@ -223,11 +225,11 @@ export default function ProjectCard({ project, showMedia = false, onOpenModal, c
 
       <div className="mt-3.5 flex-1" />
 
-      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-surface-border/70 pt-2.5">
+      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-surface-border/70 pt-2">
         <button
           type="button"
           onClick={() => onOpenModal(project)}
-          className="group/btn inline-flex min-h-[38px] items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-accent-light"
+          className="group/btn inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-accent-light"
         >
           View details
           <ArrowUpRight
@@ -242,12 +244,13 @@ export default function ProjectCard({ project, showMedia = false, onOpenModal, c
             {...(isAnchorLink
               ? { onClick: (e) => scrollToAnchor(e, project.link) }
               : { target: '_blank', rel: 'noreferrer' })}
-            className="inline-flex min-h-[38px] items-center text-xs font-medium text-neutral-400 transition-colors hover:text-accent"
+            className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-medium text-neutral-400 underline-offset-4 transition-colors hover:text-accent hover:underline"
           >
-            {project.linkLabel || 'View link →'}
+            {isAnchorLink && <Lock size={11} className="shrink-0 opacity-75" />}
+            <span>{project.linkLabel || 'View link →'}</span>
           </a>
         ) : project.linkLabel ? (
-          <span className="inline-flex min-h-[38px] items-center gap-1.5 text-xs text-neutral-500">
+          <span className="inline-flex min-h-[44px] items-center gap-1.5 text-xs text-neutral-500">
             <Lock size={12} />
             {project.linkLabel}
           </span>
