@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -7,36 +5,87 @@
 /* Lenis (see App.jsx) drives all scrolling, including anchor jumps via
    useSmoothAnchor — native smooth-scroll would just fight it here. */
 
+html {
+  overflow-x: clip;
+  scroll-padding-top: 4.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  @apply overflow-x-hidden bg-surface text-neutral-200 font-sans antialiased;
+  @apply bg-surface text-neutral-200 font-sans antialiased;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: rgba(242, 181, 68, 0.18);
 }
 
 ::selection {
   @apply bg-accent/30 text-white;
 }
 
-.section-shell {
-  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+@layer components {
+  .section-shell {
+    @apply mx-auto w-full max-w-5xl px-5 sm:px-8;
+  }
+
+  .card {
+    @apply min-w-0 max-w-full rounded-2xl border border-surface-border/90 bg-gradient-to-b from-surface-card to-[#131316];
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.045);
+  }
 }
 
-.card {
-  @apply rounded-2xl border border-surface-border bg-surface-card;
+@keyframes hero-glide {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
-/* Gradient text */
+.hero-enter {
+  animation: hero-glide 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Gradient text: static on mobile to avoid infinite main-thread repaints;
+   animated shimmer on desktop hover-capable devices only */
 .text-gradient {
-  @apply bg-text-gradient bg-[length:200%_auto] bg-clip-text text-transparent animate-gradient-x;
+  @apply bg-text-gradient bg-clip-text text-transparent;
 }
 
-/* Ambient warmth behind the page. Plain radial-gradients (no filter:blur) so
-   Chrome never tiles/seams it, and it's positioned in normal flow (not
-   fixed) so it scrolls with content and reaches every section. */
+@media (min-width: 768px) and (hover: hover) {
+  .text-gradient {
+    @apply bg-[length:200%_auto] animate-gradient-x;
+  }
+}
+
+/* Ambient warmth behind the page. Bounded cleanly to the first screen on mobile
+   with a soft bottom fade so phones never render a 7,000px full-page layer
+   or a hard glow cutoff. */
 .aurora {
   pointer-events: none;
   position: absolute;
-  inset: 0;
+  inset-inline: 0;
+  top: 0;
+  height: 100svh;
+  min-height: 620px;
+  max-height: 900px;
   z-index: 0;
-  animation: aurora-breathe 12s ease-in-out infinite;
+  opacity: 0.9;
+  -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
+}
+
+@media (min-width: 768px) {
+  .aurora {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    bottom: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+    animation: aurora-breathe 12s ease-in-out infinite;
+  }
 }
 
 @keyframes aurora-breathe {
@@ -49,71 +98,79 @@ body {
   }
 }
 
-/* Faint grain to keep gradients from looking too clean/plastic */
+/* Faint grain to keep gradients from looking too clean/plastic (desktop only
+   to avoid full-screen fixed SVG turbulence compositing overhead on mobile GPUs) */
 .grain {
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  opacity: 0.05;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  display: none;
 }
 
-/* Spotlight-on-hover card: JS sets --x / --y from pointer position */
-.spotlight-card {
-  position: relative;
-  isolation: isolate;
+@media (min-width: 768px) {
+  .grain {
+    display: block;
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
 }
 
-.spotlight-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    280px circle at var(--x, 50%) var(--y, 50%),
-    rgba(242, 181, 68, 0.14),
-    transparent 70%
-  );
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
+/* Spotlight-on-hover card: desktop fine-pointer only so mobile cards
+   don't pay 20x stacking-context / isolation compositing cost */
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card {
+    position: relative;
+    isolation: isolate;
+  }
 
-.spotlight-card:hover::before {
-  opacity: 1;
-}
+  .spotlight-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      280px circle at var(--x, 50%) var(--y, 50%),
+      rgba(242, 181, 68, 0.14),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
 
-.spotlight-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: radial-gradient(
-    280px circle at var(--x, 50%) var(--y, 50%),
-    rgba(247, 204, 115, 0.9),
-    transparent 70%
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
 
-.spotlight-card:hover::after {
-  opacity: 1;
-}
+  .spotlight-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(
+      280px circle at var(--x, 50%) var(--y, 50%),
+      rgba(247, 204, 115, 0.9),
+      transparent 70%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
 
-/* Zero-specificity wrapper: lets any child that sets its own `position`
-   utility (e.g. an intentionally-absolute decorative element) win, instead
-   of this default rule silently clobbering it via source-order tiebreak. */
-:where(.spotlight-card > *) {
-  position: relative;
-  z-index: 1;
+  .spotlight-card:hover::after {
+    opacity: 1;
+  }
+
+  :where(.spotlight-card > *) {
+    position: relative;
+    z-index: 1;
+  }
 }
 
 /* Sheen sweep for primary buttons */
@@ -122,27 +179,29 @@ body {
   overflow: hidden;
 }
 
-.btn-shine::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 40%;
-  height: 100%;
-  background: linear-gradient(
-    115deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.5) 50%,
-    transparent 100%
-  );
-  transform: translateX(-150%) skewX(-15deg);
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
+@media (hover: hover) and (pointer: fine) {
+  .btn-shine::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(
+      115deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.5) 50%,
+      transparent 100%
+    );
+    transform: translateX(-150%) skewX(-15deg);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
 
-.btn-shine:hover::after {
-  opacity: 1;
-  animation: btn-shimmer 0.9s ease-in-out;
+  .btn-shine:hover::after {
+    opacity: 1;
+    animation: btn-shimmer 0.9s ease-in-out;
+  }
 }
 
 @keyframes btn-shimmer {
@@ -151,6 +210,17 @@ body {
   }
   100% {
     transform: translateX(150%) skewX(-15deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora,
+  .text-gradient,
+  .hero-enter,
+  .animate-ping,
+  .animate-spin-slow,
+  .animate-float {
+    animation: none !important;
   }
 }
 

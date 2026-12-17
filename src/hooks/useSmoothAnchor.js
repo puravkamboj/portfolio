@@ -1,9 +1,7 @@
-import { useLenis } from 'lenis/react'
+import { getLenisInstance } from '../utils/lenisBridge'
 import { navigateTo, normalizePath } from '../utils/router'
 
 export function useSmoothAnchor(offset = -64) {
-  const lenis = useLenis()
-
   return (e, href) => {
     const hash = href.includes('#') ? `#${href.split('#')[1]}` : ''
     if (!hash) return
@@ -18,6 +16,7 @@ export function useSmoothAnchor(offset = -64) {
     if (!target) return
     e.preventDefault()
 
+    const lenis = getLenisInstance()
     if (lenis) {
       lenis.scrollTo(target, { offset, duration: 0.9 })
     } else {

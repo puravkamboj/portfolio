@@ -1,39 +1,18 @@
-import { useEffect, useState } from 'react'
-import { ReactLenis } from 'lenis/react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
-import Services from './components/Services'
-import Process from './components/Process'
 import ProjectsGrid from './components/ProjectsGrid'
+import Process from './components/Process'
 import About from './components/About'
-import Skills from './components/Skills'
 import Education from './components/Education'
 import FAQ from './components/FAQ'
 import Contact from './components/Contact'
 import Aurora from './components/Aurora'
-import ScrollProgress from './components/ScrollProgress'
 import DetailPage from './components/DetailPage'
 import { resolveSeoRoute } from './data/seoRoutes'
 import { normalizePath } from './utils/router'
 
-function ScrollShell({ children }) {
-  if (typeof window === 'undefined') {
-    return <>{children}</>
-  }
-
-  return (
-    <ReactLenis
-      root
-      options={{
-        duration: 0.9,
-        easing: (t) => 1 - Math.pow(1 - t, 3),
-        smoothWheel: true,
-      }}
-    >
-      {children}
-    </ReactLenis>
-  )
-}
+const DesktopScrollEffects = lazy(() => import('./components/DesktopScrollEffects'))
 
 export default function App({ initialPath }) {
   const [pathname, setPathname] = useState(() => {
@@ -41,6 +20,15 @@ export default function App({ initialPath }) {
     if (typeof window !== 'undefined') return normalizePath(window.location.pathname)
     return '/'
   })
+  const [isDesktop, setIsDesktop] = useState(false)
+
+  useEffect(() => {
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine)')
+    const sync = () => setIsDesktop(mq.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
+  }, [])
 
   useEffect(() => {
     const syncPath = (hash = '') => {
@@ -78,35 +66,35 @@ export default function App({ initialPath }) {
   }, [route])
 
   return (
-    <ScrollShell>
-      <div className="relative min-h-screen bg-surface">
-        <Aurora />
-        <div className="grain" />
-        <ScrollProgress />
-        <div className="relative z-10">
-          <Nav />
-          <main>
-            {route.type === 'home' ? (
-              <>
-                <Hero />
-                <Services />
-                <Process />
-                <ProjectsGrid />
-                <About />
-                <Skills />
-                <Education />
-                <FAQ />
-                <Contact />
-              </>
-            ) : (
-              <>
-                <DetailPage route={route} />
-                <Contact />
-              </>
-            )}
-          </main>
-        </div>
+    <div className="relative min-h-screen overflow-x-clip bg-surface">
+      <Aurora />
+      <div className="grain" />
+      {isDesktop && (
+        <Suspense fallback={null}>
+          <DesktopScrollEffects />
+        </Suspense>
+      )}
+      <div className="relative z-10">
+        <Nav />
+        <main>
+          {route.type === 'home' ? (
+            <>
+              <Hero />
+              <ProjectsGrid />
+              <Process />
+              <About />
+              <Education />
+              <FAQ />
+              <Contact />
+            </>
+          ) : (
+            <>
+              <DetailPage route={route} />
+              <Contact />
+            </>
+          )}
+        </main>
       </div>
-    </ScrollShell>
+    </div>
   )
 }

@@ -3,6 +3,9 @@ export const coreProjects = [
     slug: 'erp',
     category: 'Core B2B System',
     title: 'Multi-Tenant Business Management ERP',
+    impact: { before: 'Excel & Manual Tally', after: '1-Click XML + WhatsApp Bills' },
+    cardOutcome:
+      'Procurement, lot tracking, GST billing, and double-entry ledgers running over office Wi-Fi or cloud.',
     outcome:
       'Replaces manual Excel & Tally entry across procurement, inventory, and GST billing—with role-based access over local Wi-Fi and 1-click WhatsApp invoice dispatch.',
     tech: ['Django', 'PostgreSQL', 'Tally XML + WhatsApp'],
@@ -29,8 +32,10 @@ export const coreProjects = [
     ],
     status: 'live',
     statusLabel: 'In production',
-    mediaLabel: '60s ERP Walkthrough',
+    mediaLabel: '60s Walkthrough',
     mediaType: 'erp',
+    image: '/images/projects/erp/thumbnail.webp',
+    youtubeId: 'qTiSP-RNQ7s',
     whatsappUrl:
       "https://wa.me/918199940090?text=Hi%20Purav,%20I%27d%20like%20to%20discuss%20something%20similar%20to%20the%20Multi-Tenant%20ERP",
     link: '#contact',
@@ -40,6 +45,9 @@ export const coreProjects = [
     slug: 'corporate-cms',
     category: 'Core B2B System',
     title: 'Corporate Website & Admin CMS',
+    impact: { before: 'Static Pages & Inbox Chaos', after: 'Live CMS + Lead CRM' },
+    cardOutcome:
+      'Product catalogue CMS and internal lead pipeline managed directly by staff without code edits.',
     outcome:
       'Full-stack company site and custom lead CRM that lets non-technical staff manage products, page copy, and enquiries without touching code.',
     tech: ['Node.js', 'MySQL', 'Custom CRM'],
@@ -65,10 +73,10 @@ export const coreProjects = [
     ],
     status: 'pending',
     statusLabel: 'Live launch pending',
-    mediaLabel: '80s Walkthrough',
+    mediaLabel: '70s Walkthrough',
     mediaType: 'cms',
     image: '/images/projects/corporate-cms/thumbnail.webp',
-    youtubeId: 'NT7o3K00G-o',
+    youtubeId: 'gQaRcuzvs6U',
     whatsappUrl:
       "https://wa.me/918199940090?text=Hi%20Purav,%20I%27d%20like%20to%20discuss%20a%20Corporate%20Website%20%26%20Admin%20CMS",
     link: null,
@@ -78,10 +86,13 @@ export const coreProjects = [
     slug: 'whatsapp-b2b',
     category: 'Core B2B System',
     title: 'WhatsApp B2B Order & Inventory Tool',
+    impact: { before: 'Phone & Paper Orders', after: 'Structured WhatsApp Queue' },
+    cardOutcome:
+      'Retailers place stock-checked orders in minutes directly on WhatsApp into a back-office queue.',
     outcome:
       'WhatsApp-native ordering and inventory tool for Indian B2B wholesalers.',
     outcomeHighlight:
-      'Currently onboarding 3 pilot wholesalers — message me for a free live demo.',
+      'Pilot onboarding open for wholesale distributors — request a live walkthrough.',
     tech: ['Django', 'WhatsApp Cloud API'],
     fullTech: [
       'Python',
@@ -100,7 +111,7 @@ export const coreProjects = [
     ],
     status: 'pilot',
     statusLabel: 'Pilot Open',
-    mediaLabel: '60s Pilot Demo',
+    mediaLabel: 'Live Pilot Demo',
     mediaType: 'whatsapp',
     demoUrl:
       "https://wa.me/918199940090?text=Hi%20Purav,%20I%27d%20like%20a%20demo%20of%20the%20WhatsApp%20B2B%20tool",
@@ -116,6 +127,9 @@ export const aiProjects = [
     slug: 'litter-detection',
     category: 'Applied AI & R&D',
     title: 'Real-Time Litter Detection System',
+    impact: { before: '~60 Raw RTSP Feeds', after: 'YOLOv8 + Local VLM Alerts' },
+    cardOutcome:
+      'Live municipal RTSP multi-stream inference built during research fellowship at CCU, Taiwan.',
     outcome:
       'CCU Taiwan research — ~60 live government RTSP camera feeds processed with YOLOv8, MediaMTX, and a local Vision-Language Model.',
     tech: ['YOLOv8', 'MediaMTX', 'Ollama VLM'],
@@ -143,6 +157,9 @@ export const aiProjects = [
     slug: 'smart-cctv',
     category: 'Applied AI & R&D',
     title: 'Smart Local CCTV System',
+    impact: { before: 'Passive DVR Footage', after: 'Local AI Zones + Telegram' },
+    cardOutcome:
+      'Local FastAPI & YOLOv8n dashboard adding zone intrusion alerts to standard Hikvision DVRs.',
     outcome:
       'Turns a standard Hikvision DVR into a local AI security dashboard with zone-based person/vehicle detection and instant Telegram alerts.',
     tech: ['FastAPI', 'YOLOv8n', 'Telegram Alerts'],

@@ -80,6 +80,18 @@ const baseBusiness = {
   },
 }
 
+const erpWalkthroughVideo = {
+  '@type': 'VideoObject',
+  name: 'Multi-Tenant Business Management ERP Walkthrough (Django + PostgreSQL)',
+  description:
+    'Walkthrough of a schema-isolated multi-tenant Django and PostgreSQL ERP featuring procurement, QC lab gating, GST invoicing, Tally XML export, and WhatsApp automation.',
+  thumbnailUrl: `${SITE_URL}/images/projects/erp/thumbnail.webp`,
+  uploadDate: '2026-12-17T19:45:00+05:30',
+  duration: 'PT1M',
+  embedUrl: 'https://www.youtube.com/embed/qTiSP-RNQ7s',
+  contentUrl: 'https://youtu.be/qTiSP-RNQ7s',
+}
+
 const parkhWalkthroughVideo = {
   '@type': 'VideoObject',
   name: 'Full-Stack Corporate Website, Custom Admin CMS & Lead CRM Walkthrough',
@@ -87,9 +99,9 @@ const parkhWalkthroughVideo = {
     'Walkthrough of a Node.js, Express, and MySQL company website with JWT/bcrypt Admin CMS, dynamic catalogue, and Enquiry Lead CRM.',
   thumbnailUrl: `${SITE_URL}/images/projects/corporate-cms/thumbnail.webp`,
   uploadDate: '2026-12-08T16:00:00+05:30',
-  duration: 'PT1M20S',
-  embedUrl: 'https://www.youtube.com/embed/NT7o3K00G-o',
-  contentUrl: 'https://youtu.be/NT7o3K00G-o',
+  duration: 'PT1M10S',
+  embedUrl: 'https://www.youtube.com/embed/gQaRcuzvs6U',
+  contentUrl: 'https://youtu.be/gQaRcuzvs6U',
 }
 
 function buildFaqSchema(items) {
@@ -191,8 +203,10 @@ export function resolveSeoRoute(rawPath = '/') {
           { name: project.title, path: `/projects/${project.slug}/` },
         ]),
       ]
-      if (project.youtubeId === 'NT7o3K00G-o') {
+      if (project.youtubeId === 'gQaRcuzvs6U') {
         graph.push(parkhWalkthroughVideo)
+      } else if (project.youtubeId === 'qTiSP-RNQ7s') {
+        graph.push(erpWalkthroughVideo)
       }
 
       return {
@@ -231,6 +245,7 @@ export function resolveSeoRoute(rawPath = '/') {
         basePerson,
         baseBusiness,
         buildFaqSchema(homeFaqs),
+        erpWalkthroughVideo,
         parkhWalkthroughVideo,
       ],
     },

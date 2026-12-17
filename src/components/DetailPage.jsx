@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight, CheckCircle2, ExternalLink, MessageCircle } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, CheckCircle2, ExternalLink } from 'lucide-react'
 import { aiProjects, coreProjects } from '../data/projects'
 import { getServiceBySlug, serviceLandingData } from '../data/services'
 import { navigateTo } from '../utils/router'
@@ -25,19 +25,16 @@ function InternalLink({ href, className, children }) {
 function ServiceView({ service }) {
   const spotlight = useSpotlight()
   const relatedProject = allProjects.find((p) => p.slug === service.relatedProjectSlug)
-  const whatsappUrl = `https://wa.me/918199940090?text=${encodeURIComponent(
-    `Hi Purav, I'd like to discuss "${service.cardTitle}"`
-  )}`
 
   return (
-    <article className="section-shell py-12 sm:py-20">
-      <div className="mb-8 flex flex-wrap items-center gap-2 text-xs text-neutral-400">
-        <InternalLink href="/" className="inline-flex items-center gap-1.5 hover:text-accent">
+    <article className="section-shell py-8 sm:py-20">
+      <div className="mb-6 flex flex-wrap items-center gap-1.5 text-xs text-neutral-400 sm:mb-8">
+        <InternalLink href="/" className="inline-flex min-h-[36px] items-center gap-1.5 py-1 hover:text-accent">
           <ArrowLeft size={14} />
           Home
         </InternalLink>
         <span>/</span>
-        <InternalLink href="/#services" className="hover:text-accent">
+        <InternalLink href="/#services" className="inline-flex min-h-[36px] items-center py-1 hover:text-accent">
           Services
         </InternalLink>
         <span>/</span>
@@ -51,16 +48,16 @@ function ServiceView({ service }) {
         <h1 className="text-gradient mt-3 font-display text-3xl font-semibold leading-tight sm:text-5xl">
           {service.headline}
         </h1>
-        <p className="mt-5 text-base leading-relaxed text-neutral-200 sm:text-lg">
+        <p className="mt-4 text-base leading-relaxed text-neutral-200 sm:mt-5 sm:text-lg">
           {service.intro}
         </p>
-        <p className="mt-4 inline-flex rounded-full border border-accent/35 bg-accent/10 px-4 py-1.5 text-xs font-medium text-accent">
+        <p className="mt-4 inline-flex flex-wrap rounded-full border border-accent/35 bg-accent/10 px-4 py-1.5 text-xs font-medium text-accent">
           {service.cardAnchor}
         </p>
       </header>
 
-      <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-        <section {...spotlight} className="card spotlight-card p-6 sm:p-8">
+      <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-12 sm:gap-6 md:grid-cols-2">
+        <section {...spotlight} className="card spotlight-card p-5 sm:p-8">
           <h2 className="font-display text-xl font-semibold text-white">Who This Is Built For</h2>
           <ul className="mt-4 space-y-3">
             {service.idealFor.map((item) => (
@@ -72,7 +69,7 @@ function ServiceView({ service }) {
           </ul>
         </section>
 
-        <section {...spotlight} className="card spotlight-card p-6 sm:p-8">
+        <section {...spotlight} className="card spotlight-card p-5 sm:p-8">
           <h2 className="font-display text-xl font-semibold text-white">What You Get</h2>
           <ul className="mt-4 space-y-3">
             {service.deliverables.map((item) => (
@@ -86,8 +83,8 @@ function ServiceView({ service }) {
       </div>
 
       {relatedProject && (
-        <section className="card mt-8 p-6 sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-4">
+        <section className="card mt-6 p-5 sm:mt-8 sm:p-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
             <div>
               <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">
                 Related Case Study
@@ -99,7 +96,7 @@ function ServiceView({ service }) {
             </div>
             <InternalLink
               href={`/projects/${relatedProject.slug}/`}
-              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-accent/45 px-5 py-2 text-sm font-medium text-accent transition-colors hover:bg-accent hover:text-black"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full border border-accent/45 px-5 py-2 text-sm font-medium text-accent transition-colors hover:bg-accent hover:text-black sm:w-auto"
             >
               Read Case Study
               <ArrowUpRight size={15} />
@@ -109,11 +106,11 @@ function ServiceView({ service }) {
       )}
 
       {service.faqs?.length > 0 && (
-        <section className="mt-12">
+        <section className="mt-9 sm:mt-12">
           <h2 className="font-display text-xl font-semibold text-white">Frequently Asked</h2>
-          <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:mt-5 sm:gap-5 md:grid-cols-2">
             {service.faqs.map((faq) => (
-              <div key={faq.question} className="card p-6">
+              <div key={faq.question} className="card p-5 sm:p-6">
                 <h3 className="font-display text-base font-semibold text-white">{faq.question}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-neutral-300">{faq.answer}</p>
               </div>
@@ -121,47 +118,22 @@ function ServiceView({ service }) {
           </div>
         </section>
       )}
-
-      <div className="card mt-12 flex flex-wrap items-center justify-between gap-4 p-6 sm:p-8">
-        <div>
-          <h2 className="font-display text-xl font-semibold text-white">
-            Serving Haryana, Delhi NCR, Chandigarh &amp; India
-          </h2>
-          <p className="mt-1.5 text-sm text-neutral-300">
-            Book a 15-minute scope call on WhatsApp for a fixed-price 1-page specification.
-          </p>
-        </div>
-        <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="btn-shine inline-flex min-h-[44px] items-center gap-2 rounded-full bg-accent-gradient bg-[length:200%_auto] bg-left px-6 py-2.5 text-sm font-semibold text-black transition-[background-position,transform] duration-300 hover:-translate-y-0.5 hover:bg-right hover:shadow-glow-lg"
-        >
-          <MessageCircle size={16} />
-          Chat on WhatsApp
-        </a>
-      </div>
     </article>
   )
 }
 
 function ProjectCaseStudyView({ project }) {
   const otherServices = serviceLandingData
-  const whatsappUrl =
-    project.whatsappUrl ||
-    `https://wa.me/918199940090?text=${encodeURIComponent(
-      `Hi Purav, I'd like to discuss a system similar to "${project.title}"`
-    )}`
 
   return (
-    <article className="section-shell py-12 sm:py-20">
-      <div className="mb-8 flex flex-wrap items-center gap-2 text-xs text-neutral-400">
-        <InternalLink href="/" className="inline-flex items-center gap-1.5 hover:text-accent">
+    <article className="section-shell py-8 sm:py-20">
+      <div className="mb-6 flex flex-wrap items-center gap-1.5 text-xs text-neutral-400 sm:mb-8">
+        <InternalLink href="/" className="inline-flex min-h-[36px] items-center gap-1.5 py-1 hover:text-accent">
           <ArrowLeft size={14} />
           Home
         </InternalLink>
         <span>/</span>
-        <InternalLink href="/#projects" className="hover:text-accent">
+        <InternalLink href="/#projects" className="inline-flex min-h-[36px] items-center py-1 hover:text-accent">
           Projects
         </InternalLink>
         <span>/</span>
@@ -186,7 +158,7 @@ function ProjectCaseStudyView({ project }) {
           {project.title}
         </h1>
 
-        <p className="mt-5 text-base leading-relaxed text-neutral-200 sm:text-lg">
+        <p className="mt-4 text-base leading-relaxed text-neutral-200 sm:mt-5 sm:text-lg">
           {project.outcome}{' '}
           {project.outcomeHighlight && (
             <strong className="font-semibold text-white">{project.outcomeHighlight}</strong>
@@ -195,7 +167,7 @@ function ProjectCaseStudyView({ project }) {
       </header>
 
       {(project.youtubeId || project.image) && (
-        <div className="mt-8 overflow-hidden rounded-2xl border border-surface-border bg-black shadow-glow-lg">
+        <div className="mt-6 overflow-hidden rounded-2xl border border-surface-border bg-black shadow-glow-lg sm:mt-8">
           {project.youtubeId ? (
             <iframe
               src={`https://www.youtube.com/embed/${project.youtubeId}?rel=0&playsinline=1&modestbranding=1`}
@@ -209,6 +181,9 @@ function ProjectCaseStudyView({ project }) {
             <img
               src={project.image}
               alt={`${project.title} preview`}
+              width={1600}
+              height={912}
+              decoding="async"
               className="aspect-video w-full object-cover"
             />
           )}
@@ -216,7 +191,7 @@ function ProjectCaseStudyView({ project }) {
       )}
 
       {project.highlights?.length > 0 && (
-        <section className="card mt-10 p-6 sm:p-8">
+        <section className="card mt-7 p-5 sm:mt-10 sm:p-8">
           <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
             Engineering Highlights
           </h2>
@@ -232,7 +207,7 @@ function ProjectCaseStudyView({ project }) {
       )}
 
       {project.details?.length > 0 && (
-        <section className="card mt-6 p-6 sm:p-8">
+        <section className="card mt-5 p-5 sm:mt-6 sm:p-8">
           <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-400">
             Architecture &amp; Deployment Notes
           </h2>
@@ -248,7 +223,7 @@ function ProjectCaseStudyView({ project }) {
       )}
 
       {project.fullTech?.length > 0 && (
-        <section className="mt-8">
+        <section className="mt-7 sm:mt-8">
           <h2 className="text-xs font-medium uppercase tracking-[0.18em] text-neutral-400">
             Full Technical Stack
           </h2>
@@ -265,39 +240,19 @@ function ProjectCaseStudyView({ project }) {
         </section>
       )}
 
-      <div className="card mt-10 flex flex-wrap items-center justify-between gap-4 p-6 sm:p-8">
-        <div>
-          <h2 className="font-display text-xl font-semibold text-white">
-            Want something similar built for your business?
-          </h2>
-          <p className="mt-1 text-sm text-neutral-300">
-            Discuss requirements directly on WhatsApp or review the code architecture.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3">
+      {project.link && !project.link.startsWith('#') && (
+        <div className="mt-8">
           <a
-            href={whatsappUrl}
+            href={project.link}
             target="_blank"
             rel="noreferrer"
-            className="btn-shine inline-flex min-h-[44px] items-center gap-2 rounded-full bg-accent-gradient bg-[length:200%_auto] bg-left px-6 py-2.5 text-sm font-semibold text-black transition-[background-position,transform] duration-300 hover:-translate-y-0.5 hover:bg-right hover:shadow-glow-lg"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full border border-surface-border px-5 py-2.5 text-sm font-medium text-neutral-200 transition-colors hover:border-accent hover:text-accent sm:w-auto"
           >
-            <MessageCircle size={16} />
-            Chat on WhatsApp
+            {project.linkLabel || 'External Link'}
+            <ExternalLink size={14} />
           </a>
-          {project.link && !project.link.startsWith('#') && (
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-surface-border px-5 py-2.5 text-sm font-medium text-neutral-200 transition-colors hover:border-accent hover:text-accent"
-            >
-              {project.linkLabel || 'External Link'}
-              <ExternalLink size={14} />
-            </a>
-          )}
         </div>
-      </div>
+      )}
 
       <section className="mt-12 border-t border-surface-border pt-8">
         <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-400">

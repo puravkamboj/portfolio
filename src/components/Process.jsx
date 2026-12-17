@@ -1,47 +1,53 @@
-import { useSpotlight } from '../hooks/useSpotlight'
+import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
 
-const steps = [
+const stages = [
   {
-    number: '01',
-    title: '15-Min Scope Call',
-    description:
-      'We walk through your current workflow, Excel sheets, or client requirements on WhatsApp or Google Meet.',
+    step: '01',
+    title: 'Scope Call',
+    note: '15 min walkthrough of workflows and requirements.',
   },
   {
-    number: '02',
-    title: 'Fixed-Price 1-Page Spec',
-    description:
-      'You get a clear breakdown of screens, roles, timeline, and a fixed price. Work starts on a 50% deposit.',
+    step: '02',
+    title: 'Fixed Spec',
+    note: '1-page brief with locked milestones and clear pricing.',
   },
   {
-    number: '03',
-    title: 'Live Demo & Handover',
-    description:
-      'I build, test, and deploy your system (local PC or cloud), train your team, and hand over 100% of the source code.',
+    step: '03',
+    title: 'Live Handover',
+    note: 'Weekly staging demos and full repository ownership.',
   },
 ]
 
 export default function Process() {
-  const spotlight = useSpotlight()
-
   return (
-    <section id="process" className="section-shell py-14 sm:py-20">
-      <SectionHeading eyebrow="PROCESS" title="How We Work Together" />
+    <section id="process" className="section-shell border-t border-surface-border py-10 sm:py-14">
+      <Reveal>
+        <div className="flex flex-col gap-5 sm:gap-6">
+          <SectionHeading eyebrow="HOW IT RUNS" title="Process" />
 
-      <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
-        {steps.map((step) => (
-          <article
-            key={step.number}
-            {...spotlight}
-            className="card spotlight-card flex flex-col p-6 transition-[border-color,box-shadow] duration-200 hover:border-accent/35 hover:shadow-glow"
-          >
-            <span className="font-display text-2xl font-semibold text-accent">{step.number}.</span>
-            <h3 className="mt-2 font-display text-lg font-semibold text-white">{step.title}</h3>
-            <p className="mt-2.5 text-sm leading-relaxed text-neutral-300">{step.description}</p>
-          </article>
-        ))}
-      </div>
+          <ol className="card grid grid-cols-1 divide-y divide-surface-border/80 overflow-hidden md:grid-cols-3 md:divide-x md:divide-y-0">
+            {stages.map((stage) => (
+              <li
+                key={stage.step}
+                className="flex items-start gap-3.5 p-4 transition-colors duration-300 hover:bg-white/[0.015] sm:p-5"
+              >
+                <span className="mt-0.5 font-display text-xs font-semibold tracking-wider text-accent">
+                  {stage.step}
+                </span>
+                <div className="min-w-0">
+                  <h3 className="font-display text-sm font-medium text-white sm:text-base">
+                    {stage.title}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-neutral-400 sm:text-sm">
+                    {stage.note}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Reveal>
     </section>
   )
 }

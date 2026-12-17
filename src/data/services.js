@@ -3,9 +3,11 @@ export const serviceLandingData = [
     slug: 'tally-whatsapp-erp-automation',
     path: '/tally-whatsapp-erp-automation/',
     cardTitle: 'Custom ERPs & Business Automation',
+    cardSummary:
+      'Tailored inventory, procurement, and GST billing workflows with Tally Prime XML and WhatsApp dispatch.',
     cardDescription:
       'End-to-end inventory, procurement, and billing systems tailored for SMBs. Includes GST PDF/Excel invoicing, Tally Prime XML export, and automated WhatsApp Cloud API dispatch.',
-    cardAnchor: 'Starting at ₹25,000 | Delivered in 2–4 weeks',
+    cardAnchor: 'From ₹25,000 · 2–4 wks',
     iconName: 'Boxes',
     seoTitle:
       'Custom ERP, Tally Prime XML & WhatsApp Automation Developer India | Purav Kamboj',
@@ -45,9 +47,11 @@ export const serviceLandingData = [
     slug: 'custom-crm-admin-cms',
     path: '/custom-crm-admin-cms/',
     cardTitle: 'Internal Tools & Custom CRMs',
+    cardSummary:
+      'Role-based Django or Node.js portals replacing spreadsheets for catalogue management, enquiries, and reporting.',
     cardDescription:
       'Replace messy spreadsheets with fast, role-based web portals. Built with Django or Node.js for lead tracking, staff dashboards, and secure multi-user workflows.',
-    cardAnchor: 'Starting at ₹20,000 / $500 | Delivered in 2–3 weeks',
+    cardAnchor: 'From ₹20,000 / $500 · 2–3 wks',
     iconName: 'Building2',
     seoTitle:
       'Custom CRM, Admin Panel & Internal Dashboard Developer India | Purav Kamboj',
@@ -87,9 +91,11 @@ export const serviceLandingData = [
     slug: 'white-label-backend-developer',
     path: '/white-label-backend-developer/',
     cardTitle: 'Backend Partner for Agencies',
+    cardSummary:
+      'White-label REST APIs, webhooks, and client portals built cleanly for Webflow, Shopify, and digital teams.',
     cardDescription:
       'Reliable white-label backend and API development for Webflow, Shopify, and marketing agencies that need custom client portals or automated reporting dashboards.',
-    cardAnchor: 'Fixed-scope or monthly retainer | Fast turnaround',
+    cardAnchor: 'Fixed-scope or retainer',
     iconName: 'Code2',
     seoTitle:
       'White-Label Django & Node.js Backend Developer for Agencies | Purav Kamboj',
