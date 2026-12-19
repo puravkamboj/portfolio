@@ -1,4 +1,5 @@
 import { aiProjects, coreProjects } from './projects.js'
+import { caseStudies } from './caseStudies.js'
 import { homeFaqs } from './faqs.js'
 import { getServiceBySlug, serviceLandingData } from './services.js'
 import { normalizePath } from '../utils/router.js'
@@ -12,7 +13,7 @@ const basePerson = {
   '@type': 'Person',
   '@id': `${SITE_URL}/#person`,
   name: 'Purav Kamboj',
-  jobTitle: 'Custom ERP, Tally Automation & Full-Stack Software Developer',
+  jobTitle: 'Systems Engineer & B2B Product Builder',
   url: SITE_URL,
   email: 'mailto:purav@puravkamboj.com',
   telephone: '+91-8199940090',
@@ -50,12 +51,11 @@ const basePerson = {
 const baseBusiness = {
   '@type': 'ProfessionalService',
   '@id': `${SITE_URL}/#business`,
-  name: 'Purav Kamboj — Custom Software & Business Automation',
+  name: 'Purav Kamboj — Systems Engineering & B2B Product Building',
   url: SITE_URL,
   image: DEFAULT_OG_IMAGE,
   telephone: '+91-8199940090',
   email: 'purav@puravkamboj.com',
-  priceRange: '₹20,000+',
   provider: { '@id': `${SITE_URL}/#person` },
   areaServed: [
     { '@type': 'City', name: 'Karnal' },
@@ -178,12 +178,10 @@ export function resolveSeoRoute(rawPath = '/') {
     if (project) {
       const canonical = `${SITE_URL}/projects/${project.slug}/`
       const ogImage = project.image ? `${SITE_URL}${project.image}` : DEFAULT_OG_IMAGE
-      const title = `${project.title} Case Study | Purav Kamboj`
-      const description = `${project.outcome} ${project.outcomeHighlight || ''} Built with ${(
-        project.fullTech || project.tech
-      )
-        .slice(0, 6)
-        .join(', ')}.`.trim()
+      const title = `${project.title} — Detailed Case Study | Purav Kamboj`
+      const rawSummary = caseStudies[project.slug]?.executiveSummary || project.outcome
+      const cleanSummary = rawSummary.replace(/[`*]/g, '')
+      const description = `${cleanSummary}`.slice(0, 320)
 
       const graph = [
         basePerson,
@@ -235,10 +233,10 @@ export function resolveSeoRoute(rawPath = '/') {
     data: null,
     meta: {
       title: isHome
-        ? 'Purav Kamboj — Custom ERP, Tally XML & WhatsApp Automation Developer (India)'
+        ? 'Purav Kamboj — Systems Engineer & B2B Product Builder | ERPs, Automation & Applied AI'
         : 'Page Not Found | Purav Kamboj',
       description:
-        'Purav Kamboj builds custom multi-tenant ERPs, Tally Prime XML exports, WhatsApp Cloud API workflows, and internal CRMs with Django, Node.js, PostgreSQL, and MySQL across Haryana, Delhi NCR, and India.',
+        'Purav Kamboj is a Systems Engineer & B2B Product Builder architecting multi-tenant ERPs, Tally/WhatsApp operational automation, custom CRMs, and applied computer vision systems with Django, Node.js, PostgreSQL, and FastAPI.',
       canonical: isHome ? `${SITE_URL}/` : `${SITE_URL}${path}`,
       ogImage: DEFAULT_OG_IMAGE,
     },

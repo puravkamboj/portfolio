@@ -1,6 +1,33 @@
 import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
 
+const journeyArc = [
+  {
+    period: '2023 – 2026',
+    title: 'Foundation, Speaking & Mentoring',
+    detail:
+      'Chitkara University BCA (CGPA 7.91/10) paired with public speaking training and mentoring students at Chitkara International School — building communication clarity alongside technical depth.',
+  },
+  {
+    period: 'Feb – Jun 2026',
+    title: 'International Computer Vision R&D',
+    detail:
+      'Semester Exchange (CSIE) at National Chung Cheng University, Taiwan under Dr. Pao-Ann Hsiung — curating ~105GB of municipal video and engineering live ~60-stream detection pipelines.',
+  },
+  {
+    period: 'Jul 2026 – Present',
+    title: 'Independent Software & Automation Consulting',
+    detail:
+      'End-to-end ownership of client discovery, stakeholder scoping, system architecture, delivery, and measurable ROI across multi-tenant ERPs, B2B automation, and custom CRMs.',
+  },
+  {
+    period: 'Direction',
+    title: 'Engineering × Product & Operations',
+    detail:
+      'Bridging hands-on engineering execution with product strategy, unit economics, and operations — turning complex technical systems into scalable business outcomes.',
+  },
+]
+
 const stackGroups = [
   { label: 'Backend', items: ['Python', 'Django', 'FastAPI', 'Node.js', 'PostgreSQL', 'MySQL'] },
   { label: 'Frontend', items: ['React', 'JavaScript', 'HTML / CSS', 'Tailwind CSS', 'Bootstrap 5'] },
@@ -16,14 +43,15 @@ export default function About() {
             <SectionHeading eyebrow="BACKGROUND" title="About" />
 
             <p className="mt-5 text-base leading-relaxed text-neutral-200 sm:mt-6 sm:text-lg">
-              I&apos;m a software developer focused on internal tools, custom web applications, and
-              computer vision systems — turning messy everyday workflows into reliable software.
+              I&apos;m a systems engineer and B2B product builder focused on turning fragmented
+              operations into resilient software — from multi-tenant ERPs and automation pipelines
+              to applied computer vision.
             </p>
 
             <p className="mt-3.5 text-sm leading-relaxed text-neutral-400 sm:text-base">
-              My work ranges from building a multi-tenant ERP and billing system for Indian teams
-              to multi-stream computer vision research completed during a semester exchange at
-              National Chung Cheng University in Taiwan.
+              I sit at the intersection of engineering, stakeholder discovery, and business
+              outcomes: scoping what actually needs to be built, balancing cost and adoption
+              constraints, and shipping systems teams use every day.
             </p>
           </div>
 
@@ -43,6 +71,36 @@ export default function About() {
                 />
               </div>
             </div>
+          </div>
+        </div>
+
+        <div className="card mt-8 p-5 sm:mt-10 sm:p-7">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+              Track Record &amp; Operating Focus
+            </h3>
+            <span className="text-xs text-neutral-500">
+              Engineering depth · Global R&amp;D · Commercial ownership
+            </span>
+          </div>
+
+          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+            {journeyArc.map((step) => (
+              <div
+                key={step.title}
+                className="rounded-xl border border-surface-border/75 bg-surface/65 p-4"
+              >
+                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-accent/90">
+                  {step.period}
+                </p>
+                <h4 className="mt-1 font-display text-sm font-semibold text-white sm:text-[15px]">
+                  {step.title}
+                </h4>
+                <p className="mt-1.5 text-xs leading-relaxed text-neutral-300 sm:text-[13px]">
+                  {step.detail}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
 

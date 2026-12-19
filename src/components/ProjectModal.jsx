@@ -269,9 +269,9 @@ export default function ProjectModal({ project, onClose }) {
                     onClose()
                     navigateTo(`/projects/${renderedProject.slug}/`)
                   }}
-                  className="inline-flex min-h-[44px] items-center text-xs font-medium text-neutral-400 transition-colors hover:text-accent"
+                  className="inline-flex min-h-[44px] items-center text-xs font-medium text-accent/90 underline-offset-4 transition-colors hover:text-accent hover:underline"
                 >
-                  Case study →
+                  Read Case Study →
                 </a>
               </div>
             </div>

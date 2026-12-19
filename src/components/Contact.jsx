@@ -32,7 +32,12 @@ const externalLinks = [
     icon: Linkedin,
   },
   {
-    label: 'Download Resume',
+    label: 'Download Resume (Print)',
+    href: '/Purav_Kamboj_Resume_Light.pdf',
+    icon: FileText,
+  },
+  {
+    label: 'Web Resume (Dark)',
     href: '/resume.pdf',
     icon: FileText,
   },
@@ -162,7 +167,7 @@ export default function Contact() {
         © {new Date().getFullYear()} Purav Kamboj
       </p>
       <p className="mt-2 text-left text-[11px] leading-relaxed text-neutral-500 sm:px-2 sm:text-center">
-        Based in Karnal, Haryana · Custom ERPs, Tally Automation &amp; CRMs for Delhi NCR, Chandigarh, India &amp; global agencies
+        Systems Engineer &amp; B2B Product Builder — ERPs, Automation &amp; Applied AI · Based in Karnal, Haryana · India &amp; Global
       </p>
     </section>
   )

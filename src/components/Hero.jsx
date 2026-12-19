@@ -2,8 +2,8 @@ import { ArrowDown, FileText, Mail } from 'lucide-react'
 import { useSmoothAnchor } from '../hooks/useSmoothAnchor'
 
 const focusItems = [
-  'ERP & Internal Software',
-  'Tally & WhatsApp Workflows',
+  'ERPs & Internal Systems',
+  'Automation & Data Pipelines',
   'Applied Computer Vision',
 ]
 
@@ -29,23 +29,24 @@ export default function Hero() {
               <span className="absolute hidden h-full w-full rounded-full bg-accent opacity-75 md:inline-flex md:animate-ping" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
             </span>
-            SOFTWARE · AUTOMATION · APPLIED AI
+            SYSTEMS ENGINEER · B2B PRODUCT BUILDER
           </p>
 
           <h1
             style={{ animationDelay: '70ms' }}
             className="hero-enter font-display text-[2.15rem] font-semibold leading-[1.13] tracking-tight text-white sm:text-5xl lg:text-[3.4rem]"
           >
-            Practical software, built for{' '}
-            <span className="text-gradient">real-world workflows.</span>
+            ERPs, automation &amp; applied AI — built for{' '}
+            <span className="text-gradient">measurable operations.</span>
           </h1>
 
           <p
             style={{ animationDelay: '140ms' }}
             className="hero-enter mt-4 max-w-xl text-base leading-relaxed text-neutral-300 sm:mt-5 sm:text-lg sm:leading-relaxed"
           >
-            I build custom web applications, internal tools, and applied computer vision systems —
-            focused on clean engineering and everyday operational clarity.
+            I architect end-to-end B2B systems — from multi-tenant ERPs and operational automation
+            to multi-stream computer vision — translating business bottlenecks into resilient
+            software.
           </p>
 
           <div
@@ -73,7 +74,7 @@ export default function Hero() {
                 Get in Touch
               </a>
               <a
-                href="/resume.pdf"
+                href="/Purav_Kamboj_Resume_Light.pdf"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-surface-border px-4 py-2.5 text-[13px] font-medium text-neutral-300 transition-[color,border-color,transform] duration-200 hover:border-accent/50 hover:text-accent active:scale-[0.985] sm:border-transparent sm:px-3.5 sm:text-sm sm:text-neutral-400"

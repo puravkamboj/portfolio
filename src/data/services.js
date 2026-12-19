@@ -7,7 +7,7 @@ export const serviceLandingData = [
       'Tailored inventory, procurement, and GST billing workflows with Tally Prime XML and WhatsApp dispatch.',
     cardDescription:
       'End-to-end inventory, procurement, and billing systems tailored for SMBs. Includes GST PDF/Excel invoicing, Tally Prime XML export, and automated WhatsApp Cloud API dispatch.',
-    cardAnchor: 'From ₹25,000 · 2–4 wks',
+    cardAnchor: 'Fixed-scope MVP · Delivered in 2–4 weeks',
     iconName: 'Boxes',
     seoTitle:
       'Custom ERP, Tally Prime XML & WhatsApp Automation Developer India | Purav Kamboj',
@@ -51,7 +51,7 @@ export const serviceLandingData = [
       'Role-based Django or Node.js portals replacing spreadsheets for catalogue management, enquiries, and reporting.',
     cardDescription:
       'Replace messy spreadsheets with fast, role-based web portals. Built with Django or Node.js for lead tracking, staff dashboards, and secure multi-user workflows.',
-    cardAnchor: 'From ₹20,000 / $500 · 2–3 wks',
+    cardAnchor: 'Custom build · Delivered in 2–3 weeks',
     iconName: 'Building2',
     seoTitle:
       'Custom CRM, Admin Panel & Internal Dashboard Developer India | Purav Kamboj',
@@ -95,7 +95,7 @@ export const serviceLandingData = [
       'White-label REST APIs, webhooks, and client portals built cleanly for Webflow, Shopify, and digital teams.',
     cardDescription:
       'Reliable white-label backend and API development for Webflow, Shopify, and marketing agencies that need custom client portals or automated reporting dashboards.',
-    cardAnchor: 'Fixed-scope or retainer',
+    cardAnchor: 'Fixed-scope or retainer · Dedicated delivery',
     iconName: 'Code2',
     seoTitle:
       'White-Label Django & Node.js Backend Developer for Agencies | Purav Kamboj',

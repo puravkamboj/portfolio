@@ -13,12 +13,12 @@ const stages = [
   {
     step: '02',
     title: 'Fixed Spec',
-    note: '1-page brief with locked milestones and clear pricing.',
+    note: 'Scoped via 1-page spec after a 15-min call — milestones and fixed price locked privately.',
   },
   {
     step: '03',
     title: 'Live Handover',
-    note: 'Weekly staging demos and full repository ownership.',
+    note: '100% source code ownership plus 30 days free post-launch bug-fix support.',
   },
 ]
 
